@@ -569,6 +569,74 @@
   .issue.magnific.latest .cover { background: linear-gradient(150deg, #2b2620, #171310); }
   .issue.magnific .cover .big { color: #f4ecd8; }
   .issue.magnific .cover .eyebrow { color: var(--gold); }
+  /* "What's new in AI" covers — echo the Trending PDF: navy ground, peach ink */
+  .issue.trend .cover { background: linear-gradient(150deg, #23255a, #171936); border-bottom-color: #2E3057; }
+  .issue.trend.latest .cover { background: linear-gradient(150deg, #2f3273, #1b1d3e); }
+  .issue.trend .cover .big { color: #ffffff; }
+  .issue.trend .cover .eyebrow, .issue.trend .cover .spark { color: var(--peach); }
+  .issue.trend .meta .go { color: var(--peach); }
+
+  /* ---------- The Company (AI-UGC line) ---------- */
+  .co-wrap { padding: 6px 34px 30px; }
+  .co-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+  .co-tabs button { border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    padding: 8px 15px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+  .co-tabs button.on { border-color: var(--peach); color: var(--ink); background: var(--peach-soft); }
+  .co-note { color: var(--muted); font-size: 13px; line-height: 1.6; max-width: 74ch; margin: 0 0 20px; }
+  .co-note b { color: var(--ink); font-weight: 600; }
+  /* the line */
+  .co-stage { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line-soft); }
+  .co-stage:last-child { border-bottom: 0; }
+  .co-n { flex: none; width: 30px; font-family: var(--serif); font-size: 15px; color: var(--faint); padding-top: 2px; }
+  .co-s { flex: 1; min-width: 0; }
+  .co-s .t { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+  .co-who { display: inline-block; font-size: 10.5px; letter-spacing: .6px; padding: 2px 9px; border-radius: 20px;
+    margin-left: 9px; vertical-align: 2px; border: 1px solid; }
+  .co-s .d { color: var(--muted); font-size: 13px; margin-top: 5px; line-height: 1.6; }
+  .co-io { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; }
+  .co-io .ar { color: var(--faint); margin: 0 7px; }
+  .co-gate { margin-top: 8px; font-size: 12.5px; color: var(--ink-2); padding: 7px 11px;
+    border-left: 2px solid var(--melon); background: var(--melon-soft); border-radius: 0 8px 8px 0; }
+  .co-gate b { color: var(--melon-2); font-weight: 600; }
+  .co-cost { float: right; font-size: 10.5px; letter-spacing: .5px; text-transform: uppercase;
+    color: var(--faint); border: 1px solid var(--line); padding: 2px 9px; border-radius: 20px; }
+  /* staff */
+  .co-staff { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+  .co-emp { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+  .co-emp .hd { padding: 15px 16px 12px; border-bottom: 1px solid var(--line-soft); display: flex; gap: 12px; align-items: flex-start; }
+  .co-emp .ic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center;
+    justify-content: center; font-size: 15px; }
+  .co-emp .nm { font-family: var(--serif); font-size: 16px; color: var(--ink); }
+  .co-emp .rl { font-size: 11px; letter-spacing: 1.1px; text-transform: uppercase; color: var(--faint); margin-top: 2px; }
+  .co-emp .bd { padding: 13px 16px 15px; }
+  .co-emp .lbl { font-size: 9.5px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--peach);
+    margin: 12px 0 5px; font-weight: 600; }
+  .co-emp .lbl:first-child { margin-top: 0; }
+  .co-emp ul { margin: 0; padding-left: 16px; }
+  .co-emp li { color: var(--muted); font-size: 12.5px; line-height: 1.65; margin-bottom: 3px; }
+  .co-emp li b { color: var(--ink-2); font-weight: 600; }
+  .co-emp .snd { font-size: 12.5px; line-height: 1.6; margin-top: 4px; }
+  .co-emp .snd .y { color: var(--rind); }
+  .co-emp .snd .n { color: var(--danger); }
+  /* cost */
+  .co-rule { display: flex; gap: 13px; padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+  .co-rule:last-child { border-bottom: 0; }
+  .co-rule .k { flex: none; width: 26px; height: 26px; border-radius: 8px; background: var(--peach-soft);
+    color: var(--peach); font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .co-rule .x { flex: 1; }
+  .co-rule .x .t { color: var(--ink); font-size: 14px; }
+  .co-rule .x .d { color: var(--muted); font-size: 12.5px; line-height: 1.6; margin-top: 3px; }
+  .co-band { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .co-band th { text-align: left; font-size: 9.5px; letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--faint); font-weight: 600; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .co-band td { padding: 10px; border-bottom: 1px solid var(--line-soft); font-size: 12.5px; color: var(--muted); vertical-align: top; }
+  .co-band td.who { color: var(--ink-2); white-space: nowrap; }
+  .co-band .hi { color: var(--melon-2); }
+  .co-band .lo { color: var(--rind); }
+  @media (max-width: 760px) {
+    .co-wrap { padding: 6px 16px 26px; }
+    .co-cost { float: none; display: inline-block; margin-top: 7px; }
+  }
 
   /* ---------- Documents view ---------- */
   .docs-wrap { padding: 16px 34px 20px; }
@@ -1337,6 +1405,7 @@
         <button class="nav-item" data-view="journal"><span class="nic">❧</span><span>Journal</span></button>
         <button class="nav-item" data-view="decisions"><span class="nic">◆</span><span>Decisions</span></button>
         <button class="nav-item" data-view="projects"><span class="nic">▦</span><span>Projects</span></button>
+        <button class="nav-item" data-view="company"><span class="nic">▩</span><span>The Company</span></button>
         <button class="nav-item" data-view="fuel"><span class="nic">✦</span><span>Creative Fuel</span></button>
         <button class="nav-item" data-view="health"><span class="nic">✚</span><span>Health</span></button>
         <button class="nav-item" data-view="learning"><span class="nic">◫</span><span>Learning</span></button>
@@ -1439,9 +1508,21 @@
       </section>
 
       <!-- ---- CREATIVE FUEL VIEW ---- -->
+      <!-- ---- THE COMPANY (AI-UGC production line) ---- -->
+      <section id="view-company" class="view" hidden>
+        <div class="view-intro">How the AI-UGC business actually runs &mdash; the line from a brand&rsquo;s first reply to the invoice, who owns each station, what they still need taught, and what it costs to send them. You&rsquo;re the CEO; this is the operating manual.</div>
+        <div class="co-wrap">
+          <div class="co-tabs" id="coTabs"></div>
+          <div id="coBody"></div>
+        </div>
+      </section>
+
       <section id="view-fuel" class="view" hidden>
         <div class="view-intro">Your weekly <b>Creative Fuel</b> — a reflection on last week plus fresh ways to spark your creativity with AI. A new issue lands every <b>Sunday at 10am</b>.</div>
         <div class="fuel-grid" id="fuelGrid"></div>
+        <h3 class="fuel-h"><span class="fx">&#9678;</span>What&rsquo;s new in AI</h3>
+        <div class="fuel-sub">The same Sunday, kept as a separate read: model and tool updates &mdash; Anthropic, Gemini, ChatGPT, Higgsfield, Magnific, CapCut &mdash; ordered by what&rsquo;s useful to you, not by date.</div>
+        <div class="fuel-grid" id="trendGrid"></div>
       </section>
 
       <!-- ---- HEALTH VIEW ---- -->
@@ -1467,10 +1548,10 @@
 
       <!-- ---- THE PLAN VIEW ---- -->
       <section id="view-plan" class="view" hidden>
-        <div class="view-intro">Aug 2026 &rarr; 2028. <b>The condo, then the caf&eacute;</b> &mdash; the plan built from your Entrepreneurship guides. Private to you.</div>
+        <div class="view-intro">Aug 2026 &rarr; 2028. <b>The caf&eacute;, then the condo</b> &mdash; the plan built from your Entrepreneurship guides. Private to you.</div>
         <div class="plan-wrap">
           <div class="plan-bar">
-            <span class="plan-dates">Research &middot; Aug&ndash;Dec 2026 &nbsp;|&nbsp; Decide &middot; Jan 2027 &nbsp;|&nbsp; Buy &middot; 2027 &nbsp;|&nbsp; Open &middot; 2028</span>
+            <span class="plan-dates">The room &middot; from Sep 2026 &nbsp;|&nbsp; Riyadh &middot; 24 Nov &nbsp;|&nbsp; Register &middot; 2027 &nbsp;|&nbsp; Open &middot; 2028 &nbsp;|&nbsp; Condo &middot; 2029</span>
             <button onclick="openPlanFull()">Open full page &#8599;</button>
           </div>
           <iframe id="planFrame" title="The Plan"></iframe>
@@ -1860,7 +1941,8 @@ function switchView(name) {
   if (name === "entre") renderEntre();
   if (name === "journal") renderJournal();
   if (name === "decisions") renderDecisions();
-  if (name === "fuel") renderFuel();
+  if (name === "fuel") { renderFuel(); renderTrending(); }
+  if (name === "company") renderCompany();
   if (name === "health") renderHealth();
   if (name === "learning") renderLearning();
   if (name === "docs") renderDocs();
@@ -2350,21 +2432,26 @@ const ENT_DOCS = [
     sub: "Who's hiring and which brands to email — rewritten automatically every Sunday morning",
     pill: "Weekly",
     meta: "Look for 6+ active variants in the Ad Library · any post naming creatives/month is a retainer" },
-  { id: "condo", n: "7", path: "files/entrepreneurship/Riyadh-Condo-Dossier.html",
-    title: "A condo in Riyadh",
-    sub: "Where to buy, what SAR 5,000/month buys, and every support you qualify for",
-    pill: "Sakani first",
-    meta: "Apply to Sakani this month · rent freeze runs to Sept 2030" },
-  { id: "which", n: "8", path: "files/entrepreneurship/Cafe-or-Condo.html",
-    title: "Which one first",
-    sub: "The comparison, the cost of waiting each way, and my recommendation",
-    pill: "Decide in Jan",
-    meta: "Short answer: condo first, café second — start the paperwork now" },
-  { id: "cafe",  n: "9", path: "files/entrepreneurship/Riyadh-Coffee-Dossier.html",
+  { id: "cafe",  n: "7", path: "files/entrepreneurship/Riyadh-Coffee-Dossier.html",
     title: "A café in Riyadh",
     sub: "Coffee by day, the room the rave crowd doesn't have by night — market, money, licences, the map",
-    pill: "Researching",
-    meta: "Trip window 24 Nov – 8 Dec · XP Music Futures + Coffee Expo + Soundstorm 26" },
+    pill: "First now",
+    meta: "Trip window 24 Nov – 8 Dec · XP Music Futures + Coffee Expo + Soundstorm 26 · 113 cups/day" },
+  { id: "room", n: "8", path: "files/entrepreneurship/The-Room.html",
+    title: "The Room · LA pop-ups",
+    sub: "Bring the party to you — a recurring night in LA that prototypes the café's feeling at near-zero capital",
+    pill: "Starts now",
+    meta: "The R&D lab for the café · sound and light first · every night is also footage and a guest list" },
+  { id: "which", n: "9", path: "files/entrepreneurship/Cafe-or-Condo.html",
+    title: "The order, decided",
+    sub: "The café first — why the bank's no settled it, and what has to be true before the condo comes back",
+    pill: "Decided",
+    meta: "Bank said no → café first, per your own January rule · the café is what unlocks the condo" },
+  { id: "condo", n: "10", path: "files/entrepreneurship/Riyadh-Condo-Dossier.html",
+    title: "A condo in Riyadh",
+    sub: "Not now, not never — why you don't qualify yet, the two routes back in, and what to stop paying for",
+    pill: "On hold · 2029",
+    meta: "No Saudi income, no Sakani (375 days out) · off-plan installments is the no-bank route" },
 ];
 let entDoc = "ugc";
 const entLoaded = {};
@@ -2717,6 +2804,240 @@ async function renderFuel() {
       <div class="meta">
         <span class="lbl">Weekly issue</span>
         <span class="go">Read →</span>
+      </div>
+    `;
+    card.onclick = () => openBlob(CFG.brainRepo, `drops/${it.pdf}`, CFG.fuelBranch);
+    grid.appendChild(card);
+  });
+}
+
+
+/* ============ THE COMPANY — the AI-UGC production line ============
+   Reference data, deliberately held in the app (no fetch, works offline).
+   The Team tab on the Mac is where these same eight are actually dispatched. */
+const CO_LINE = [
+  { n:"01", k:"The ask", who:"You", c:"var(--melon)",
+    d:"A brand replies, or you pick one to chase.",
+    i:"a reply, a gig, a name", o:"one line — brand, product, who buys it, what they’re afraid of",
+    g:"Is this the business or the gym? A paid direct brand is the business. JoinBrands and gifted work is the gym — capped at 3–4 a month, for reps and cash, never instead of the business.",
+    cost:"free" },
+  { n:"02", k:"The brief", who:"Chief of Staff", c:"var(--violet)",
+    d:"Your one line becomes the working brief every later station reads.",
+    i:"one sentence", o:"a working brief + which stations this job actually needs",
+    g:"The brief has to name the buyer, the promise, and the format spec — 8–15s, portrait. If it doesn’t, it goes back before anyone builds on it.",
+    cost:"low" },
+  { n:"03", k:"What’s working", who:"The Analyst", c:"var(--rind)",
+    d:"Current hooks, formats and sounds in this category — reported as cuts you can make, not headlines.",
+    i:"the category", o:"usable direction",
+    g:"Skip this station if you ran one in the last 14 days. Reuse the last report — trends do not move weekly, and this is your most expensive researcher.",
+    cost:"high" },
+  { n:"04", k:"The angles", who:"The Director", c:"var(--peach)",
+    d:"Three angles, five hooks each, one recommendation, and the hero shot-by-shot.",
+    i:"the brief", o:"3 × 5 hook grid + the hero script",
+    g:"Read hook 1 out loud with no visuals. If it doesn’t survive that, it won’t survive the feed.",
+    cost:"med–high" },
+  { n:"05", k:"The prompts", who:"The Engineer", c:"#8fb4ff",
+    d:"The script becomes paste-ready generation prompts — model chosen, keyframes planned, continuity held across shots.",
+    i:"an approved script", o:"the prompt set, ready to paste",
+    g:"Garment named in every prompt. Your face never described. Magnific makes the line, Higgsfield holds the face — neither crosses.",
+    cost:"highest" },
+  { n:"06", k:"The read before credits", who:"The Guard", c:"var(--violet)",
+    d:"Everything gets torn into while it is still free to change.",
+    i:"prompts + script", o:"what’s off, and the rewrite",
+    g:"Nothing generates until the Guard has quoted the exact lines it would break. This is the cheapest employee standing in front of the most expensive resource you own.",
+    cost:"low" },
+  { n:"07", k:"Generate", who:"You + Claude", c:"var(--melon)",
+    d:"The shots get made in the apps.",
+    i:"the prompt set", o:"raw shots",
+    g:"Generate inside the Magnific app, not over MCP. MCP bills credits; your unlimited only applies in-app.",
+    cost:"credits, not tokens" },
+  { n:"08", k:"Finish", who:"You, alone", c:"var(--melon)",
+    d:"Upscale, relight, grade, then the cut — rhythm, speed ramps, captions, Bounce Out.",
+    i:"raw shots", o:"the ad",
+    g:"Never edit the pre-upscale file. And this station is never delegated — it is the part of the work nobody else can do, and it is what the price is for.",
+    cost:"your hours" },
+  { n:"09", k:"The last read", who:"The Guard", c:"var(--violet)",
+    d:"The final pass before a client ever sees it.",
+    i:"the cut", o:"ship, or fix these three things",
+    g:"The three questions: is the product recognisable? do the first two seconds make you want the third? does it sound like you, not a tool? Two-hour timer — the timer decides, not you.",
+    cost:"low" },
+  { n:"10", k:"Deliver", who:"The Manager", c:"#e0a86a",
+    d:"Everything the client reads: delivery note, usage window, licence, invoice.",
+    i:"the finished ad + the deal", o:"the client-facing pack",
+    g:"The licence is signed before production, never after. Clause 5 is the one you never trade away.",
+    cost:"low" },
+  { n:"11", k:"Keep them", who:"Manager + Scout", c:"#e0a86a",
+    d:"The part that turns one job into income: the results ask, then the retainer ask.",
+    i:"a delivered client", o:"a retainer conversation",
+    g:"No client leaves without being asked for the retainer once. Day 14 ask how it performed, day 30 ask for the month.",
+    cost:"low" },
+];
+
+const CO_STAFF = [
+  { id:"ugc-chief-of-staff", nm:"Chief of Staff", rl:"Briefs &amp; routing", ic:"◆", c:"var(--violet)", cost:"Low · short run",
+    does:["Turns your one line into a brief the whole line can build on.","Decides which stations a job actually needs — the first place cost gets saved."],
+    learn:["Your stopping rule: the three questions and the two-hour timer.","The two-speed offer — one hero plus 10–20 variants, never priced per video.","How to tell a business gig from a gym gig, and say so out loud."],
+    io:"One sentence in → a working brief and a station list out.",
+    yes:"At the top of anything with more than two stations.",
+    no:"For a single rewrite. That’s you, in a sentence." },
+  { id:"ugc-marketing-strategist", nm:"The Strategist", rl:"Chief marketing officer", ic:"✧", c:"var(--peach)", cost:"Medium",
+    does:["Positioning, offers, pricing, and the growth plan.","Answers the questions that decide what you sell, not what you make."],
+    learn:["Your real numbers — $1,200 test pack, Growth $2,200/mo, Scale $3,800/mo.","Never to invent pricing over your live prices. That happened once.","Retainer maths: what volume a brand has to be testing before a retainer is honest."],
+    io:"A business question in → a decision with the maths shown.",
+    yes:"Pricing, packaging, whether to take a deal at all.",
+    no:"Creative questions. That’s the Director." },
+  { id:"ugc-client-scout", nm:"The Scout", rl:"Client acquisition", ic:"◈", c:"#8fb4ff", cost:"High · live web research",
+    does:["Finds brands worth pitching and researches them properly.","Writes the opener — the smallest possible ask, not a pitch deck."],
+    learn:["Meta Ad Library reading: six or more active variants means they test, and brands that test buy volume.","Where your buyers actually are — Gulf DTC and LA wellness, not marketplaces.","That any post naming a number of creatives per month is a retainer in disguise."],
+    io:"A category in → qualified leads and the first email out.",
+    yes:"When the pipeline is thin. Once a week.",
+    no:"To re-research a brand you already have notes on." },
+  { id:"ugc-trend-analyst", nm:"The Analyst", rl:"Trend research", ic:"◎", c:"var(--rind)", cost:"High · live web research",
+    does:["Reports what is actually converting right now — formats, hooks, sounds, cutting patterns."],
+    learn:["Your edit grammar, so a trend comes back as a cut you can make rather than a headline.","The 8–15 second Meta spec, and that split-screen before/after is still the wellness winner."],
+    io:"A category in → direction you can shoot to.",
+    yes:"Every 14 days at most, at the top of a new campaign.",
+    no:"Weekly. Trends don’t move that fast and this is the priciest research you run." },
+  { id:"ugc-creative-director", nm:"The Director", rl:"Creative direction", ic:"✦", c:"var(--melon)", cost:"Med–high · long output",
+    does:["Brief in, concepts and shot-by-shot scripts out.","Three angles, five hooks each, and one clear recommendation."],
+    learn:["Your video structure — the arc you actually use, not a generic ad arc.","Hook grid before hero: the grid is what converts, the hero is what justifies the price.","That the first two seconds are the entire job."],
+    io:"The brief in → 3 × 5 hooks and the hero script out.",
+    yes:"Every new client, every new campaign.",
+    no:"To tweak one line of an already-approved script." },
+  { id:"ugc-prompt-engineer", nm:"The Engineer", rl:"Prompt &amp; production", ic:"▲", c:"#8fb4ff", cost:"Highest · biggest output in the studio",
+    does:["Turns an approved script into paste-ready prompts with the model already chosen.","Plans keyframes and holds continuity across every shot in the set."],
+    learn:["Seedance 2.0 multishot — character, product, style and audio references in one call.","Magnific makes the line, Higgsfield holds the face. Neither crosses.","Upscale before edits, always. Never touch the pre-upscale file.","Always name the garment. Never describe your face."],
+    io:"An approved script in → the full prompt set out.",
+    yes:"Once, per approved script.",
+    no:"Before the script is approved. This is the longest output you pay for — don’t buy it twice." },
+  { id:"ugc-brand-guard", nm:"The Guard", rl:"Quality control", ic:"◇", c:"var(--violet)", cost:"Low · protects the expensive things",
+    does:["Reads before credits are spent, and again before a client sees anything.","Rewrites what it flags instead of just complaining about it."],
+    learn:["Your three stopping questions, applied literally.","The FTC line on first-person claims — it applies to AI-made testimonials exactly as it does to filmed ones.","Catching continuity by quoting the exact prompt lines. It already caught a real lighting break this way."],
+    io:"Work in → what’s off, and the fix.",
+    yes:"Twice per job. Before credits, before the client.",
+    no:"Never skip it to save money — that is the one saving that always costs more." },
+  { id:"ugc-account-manager", nm:"The Manager", rl:"Client &amp; delivery", ic:"▤", c:"#e0a86a", cost:"Low",
+    does:["Proposals, scopes, delivery notes, follow-ups, invoices.","Everything a client reads that isn’t the creative work."],
+    learn:["The licence agreement — Clause 5 is the one never to trade away.","The rate card: 30 days = 1× base, perpetual = 5× and up.","A reimbursement-only gig gets a delivery note, not an invoice — and still gets the usage window written down."],
+    io:"Finished work and the deal in → the client-facing pack out.",
+    yes:"At delivery, then day 14 and day 30.",
+    no:"To write creative copy." },
+];
+
+const CO_RULES = [
+  { t:"One agent, not a fan-out.", d:"Five employees answering the same question costs five times and then agrees with itself. Pick the one whose job it actually is." },
+  { t:"Run the line, not the roster.", d:"A pipeline hands each station the previous one’s full output. Dispatching the same people separately makes every one of them rebuild the context from zero — that is where the money goes." },
+  { t:"Don’t send what you can answer in a sentence.", d:"Every dispatch builds a fresh context from nothing. If you already know the answer, writing it is free." },
+  { t:"Gate the researchers.", d:"The Analyst and the Scout do live web work — the two most expensive runs in the building. Analyst every 14 days. Scout once a week. Cache and reuse the last report." },
+  { t:"The Guard runs before credits, always.", d:"It is the cheapest station in the studio and it stands directly in front of Magnific and Higgsfield, where the real money is spent." },
+  { t:"Freeze the template after client one.", d:"Once a format works, the Director and the Engineer stop inventing and start filling in. Two expensive stations collapse into one cheap one — that is what makes this repeatable instead of artisanal." },
+  { t:"Know the number before you queue five more.", d:"Agent runs come out of your Claude allowance. The Team tab on the Mac records what every job cost and what the week is running at. Look at it on the way in, not after." },
+];
+
+const CO_BANDS = [
+  { w:"Chief of Staff", r:"lo", t:"Short", d:"Reads your memory, writes one page." },
+  { w:"The Guard",      r:"lo", t:"Short", d:"Reads one thing and answers hard. Cheapest station you own." },
+  { w:"The Manager",    r:"lo", t:"Short", d:"Templates and terms. No research." },
+  { w:"The Strategist", r:"",   t:"Medium", d:"Thinks, and has to cite your real numbers back to you." },
+  { w:"The Director",   r:"",   t:"Medium–long", d:"A 3 × 5 hook grid plus a shot-by-shot is a lot of structured writing." },
+  { w:"The Analyst",    r:"hi", t:"Long", d:"Live web research. Gate it to once a fortnight." },
+  { w:"The Scout",      r:"hi", t:"Long", d:"Live web research across many brands at once." },
+  { w:"The Engineer",   r:"hi", t:"Longest", d:"The single biggest output in the studio — a full prompt set runs to tens of thousands of characters." },
+];
+
+let coTab = "line";
+function pickCoTab(t) { coTab = t; renderCompany(); }
+function renderCompany() {
+  const tabs = [["line","The line"],["staff","Your staff"],["cost","What it costs"]];
+  document.getElementById("coTabs").innerHTML = tabs.map(([k,n]) =>
+    `<button class="${k === coTab ? "on" : ""}" onclick="pickCoTab('${k}')">${n}</button>`).join("");
+  const b = document.getElementById("coBody");
+
+  if (coTab === "line") {
+    b.innerHTML =
+      `<p class="co-note">Eleven stations from a brand’s first reply to the invoice. Three of them are yours and never move — <b>the ask</b>, <b>the generate</b>, and <b>the finish</b>. The other eight are staffed. Each station takes the one before it as its input, which is the whole reason the line is cheaper than dispatching people one at a time.</p>` +
+      CO_LINE.map(st => `
+        <div class="co-stage">
+          <div class="co-n">${st.n}</div>
+          <div class="co-s">
+            <span class="co-cost">${st.cost}</span>
+            <div class="t">${st.k}<span class="co-who" style="color:${st.c};border-color:${st.c}">${st.who}</span></div>
+            <div class="d">${st.d}</div>
+            <div class="co-io">${st.i}<span class="ar">→</span>${st.o}</div>
+            <div class="co-gate"><b>Gate ·</b> ${st.g}</div>
+          </div>
+        </div>`).join("");
+
+  } else if (coTab === "staff") {
+    b.innerHTML =
+      `<p class="co-note">Eight employees. Their job descriptions live in <b>~/.claude/agents/</b> on the Mac — that is where their standards are kept, and <b>what they still need taught</b> below is the list of what to add there next. You dispatch them from the Team tab in the local Studio.</p>` +
+      `<div class="co-staff">` + CO_STAFF.map(e => `
+        <div class="co-emp">
+          <div class="hd">
+            <div class="ic" style="background:${e.c}22;color:${e.c}">${e.ic}</div>
+            <div>
+              <div class="nm">${e.nm}</div>
+              <div class="rl">${e.rl}</div>
+            </div>
+          </div>
+          <div class="bd">
+            <div class="lbl">What they do</div>
+            <ul>${e.does.map(x => `<li>${x}</li>`).join("")}</ul>
+            <div class="lbl">What they still need taught</div>
+            <ul>${e.learn.map(x => `<li>${x}</li>`).join("")}</ul>
+            <div class="lbl">Hand over / hand back</div>
+            <div class="snd" style="color:var(--muted)">${e.io}</div>
+            <div class="lbl">When to send them</div>
+            <div class="snd"><span class="y">Yes ·</span> ${e.yes}<br><span class="n">No ·</span> ${e.no}</div>
+            <div class="lbl">Cost</div>
+            <div class="snd" style="color:var(--muted)">${e.cost}</div>
+          </div>
+        </div>`).join("") + `</div>`;
+
+  } else {
+    b.innerHTML =
+      `<p class="co-note">Every dispatch spends your Claude allowance. None of this is about being timid — it is about not paying twice for the same thinking. Seven rules, then what each employee typically costs to run.</p>` +
+      CO_RULES.map((r, i) => `
+        <div class="co-rule">
+          <div class="k">${i + 1}</div>
+          <div class="x"><div class="t">${r.t}</div><div class="d">${r.d}</div></div>
+        </div>`).join("") +
+      `<p class="co-note" style="margin-top:26px">Typical run length, cheapest first. Length is the cost — a long structured output and a live web search are what actually move the number.</p>
+       <table class="co-band">
+         <tr><th>Employee</th><th>Typical run</th><th>What drives it</th></tr>
+         ${CO_BANDS.map(x => `<tr><td class="who">${x.w}</td><td class="${x.r}">${x.t}</td><td>${x.d}</td></tr>`).join("")}
+       </table>`;
+  }
+}
+
+async function renderTrending() {
+  const grid = document.getElementById("trendGrid");
+  if (!grid) return;
+  grid.innerHTML = `<div class="empty">Loading\u2026</div>`;
+  let issues;
+  try {
+    const names = await GH.listDrops(CFG.fuelBranch, /^trending-\d{4}-\d{2}-\d{2}\.pdf$/);
+    issues = names.map(n => ({ date: n.slice(9, 19), pdf: n }))
+                  .sort((a,b) => b.date.localeCompare(a.date));
+  } catch (e) { grid.innerHTML = `<div class="empty">Couldn\u2019t load this week\u2019s AI updates.</div>`; return; }
+  if (!issues.length) {
+    grid.innerHTML = `<div class="empty"><div class="big">Nothing here yet.</div>The AI update lands with your Fuel every Sunday.</div>`;
+    return;
+  }
+  grid.innerHTML = "";
+  issues.forEach((it, i) => {
+    const card = document.createElement("div");
+    card.className = "issue trend" + (i === 0 ? " latest" : "");
+    card.innerHTML = `
+      <div class="cover">
+        <span class="spark">\u25CE</span>
+        ${i === 0 ? `<span class="tag-new">This week</span>` : ``}
+        <span class="eyebrow">What\u2019s new in AI</span>
+        <span class="big">${prettyDate(it.date)}</span>
+      </div>
+      <div class="meta">
+        <span class="lbl">Models &amp; tools</span>
+        <span class="go">Read \u2192</span>
       </div>
     `;
     card.onclick = () => openBlob(CFG.brainRepo, `drops/${it.pdf}`, CFG.fuelBranch);
@@ -3452,7 +3773,7 @@ document.getElementById("sortSeg").querySelectorAll("button").forEach(b=>{
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 // deep-linking: /#fuel, /#docs, /#projects
-const VALID_VIEWS = ["overview", "map", "plan", "entre", "journal", "decisions", "projects", "fuel", "health", "learning", "docs"];
+const VALID_VIEWS = ["overview", "map", "plan", "entre", "journal", "decisions", "projects", "company", "fuel", "health", "learning", "docs"];
 function applyHash() {
   const v = (location.hash || "").replace("#", "");
   if (VALID_VIEWS.includes(v) && v !== currentView) switchView(v);
@@ -3888,12 +4209,12 @@ async function renderOverview(){
 
 // Milestones come straight off The Plan, so the app and the page never disagree.
 const MILESTONES = [
-  { d: "2026-09-01", k: "Sep 1",    t: "Sakani in · banks asked in writing" },
-  { d: "2026-11-01", k: "Nov 1",    t: "Trip booked · GEA conversation open" },
+  { d: "2026-09-20", k: "Sep",      t: "First LA pop-up — the room, tested" },
   { d: "2026-11-24", k: "24 Nov",   t: "Riyadh — XP, the expo, Soundstorm" },
-  { d: "2027-01-15", k: "Jan 2027", t: "Decide — condo first, or café first" },
-  { d: "2027-07-01", k: "2027",     t: "Buy the condo" },
-  { d: "2028-03-01", k: "2028",     t: "Open the café" },
+  { d: "2027-01-15", k: "Jan 2027", t: "Café go / no-go — site + capex band" },
+  { d: "2027-06-01", k: "mid-2027", t: "CR, licences, the lease" },
+  { d: "2028-03-01", k: "2028",     t: "The café opens" },
+  { d: "2029-06-01", k: "2029",     t: "The condo — eligibility rebuilt" },
 ];
 function daysUntil(iso){
   const t = new Date(iso + "T00:00:00");
@@ -4098,11 +4419,11 @@ function renderMomentum(){
 // your projects further out sized by what's still open, next actions as leaves.
 // The plan's five phases, in order — the branch that runs along the bottom of the map.
 const PHASES = [
-  { k: "Research",      t: "Aug–Nov 2026",  s: "2026-08-01", e: "2026-11-23" },
-  { k: "The trip",      t: "24 Nov–8 Dec",  s: "2026-11-24", e: "2026-12-08" },
-  { k: "Decide",        t: "January 2027",  s: "2026-12-09", e: "2027-01-31" },
-  { k: "Buy the condo", t: "2027",          s: "2027-02-01", e: "2027-12-31" },
-  { k: "Open the café", t: "2028",          s: "2028-01-01", e: "2028-12-31" },
+  { k: "Research + the room", t: "Aug–Nov 2026",  s: "2026-08-01", e: "2026-11-23" },
+  { k: "The trip",            t: "24 Nov–8 Dec",  s: "2026-11-24", e: "2026-12-08" },
+  { k: "Register + the site", t: "2027",          s: "2026-12-09", e: "2027-06-30" },
+  { k: "Open the café",       t: "late 27–2028",  s: "2027-07-01", e: "2028-12-31" },
+  { k: "The condo",           t: "2029, café-funded", s: "2029-01-01", e: "2030-12-31" },
 ];
 const todayISO = () => { const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
@@ -4113,6 +4434,7 @@ const MAP_PILLARS = [
   { v: "journal",  n: "Journal",          g: "❧" },
   { v: "health",   n: "Health",           g: "✚" },
   { v: "fuel",     n: "Creative Fuel",    g: "✦" },
+  { v: "company",  n: "The Company",      g: "▩" },
 ];
 function clip(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + "…" : s; }
 // readable text on top of whatever colour a project happens to be
