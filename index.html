@@ -1405,7 +1405,7 @@
         <button class="nav-item" data-view="journal"><span class="nic">❧</span><span>Journal</span></button>
         <button class="nav-item" data-view="decisions"><span class="nic">◆</span><span>Decisions</span></button>
         <button class="nav-item" data-view="projects"><span class="nic">▦</span><span>Projects</span></button>
-        <button class="nav-item" data-view="company"><span class="nic">▩</span><span>The Company</span></button>
+        <button class="nav-item" data-view="company"><span class="nic">▩</span><span>The Playbook</span></button>
         <button class="nav-item" data-view="fuel"><span class="nic">✦</span><span>Creative Fuel</span></button>
         <button class="nav-item" data-view="health"><span class="nic">✚</span><span>Health</span></button>
         <button class="nav-item" data-view="learning"><span class="nic">◫</span><span>Learning</span></button>
@@ -1510,7 +1510,7 @@
       <!-- ---- CREATIVE FUEL VIEW ---- -->
       <!-- ---- THE COMPANY (AI-UGC production line) ---- -->
       <section id="view-company" class="view" hidden>
-        <div class="view-intro">How the AI-UGC business actually runs &mdash; the line from a brand&rsquo;s first reply to the invoice, who owns each station, what they still need taught, and what it costs to send them. You&rsquo;re the CEO; this is the operating manual.</div>
+        <div class="view-intro">How the AI-UGC business actually runs &mdash; the line from a brand&rsquo;s first reply to the invoice, who owns each station, what they still need taught, and what it costs to send them. This is the manual. The desk where the work actually gets dispatched is <b>The&nbsp;Company</b>, the separate app on your Mac.</div>
         <div class="co-wrap">
           <div class="co-tabs" id="coTabs"></div>
           <div id="coBody"></div>
@@ -2936,7 +2936,7 @@ const CO_RULES = [
   { t:"Gate the researchers.", d:"The Analyst and the Scout do live web work — the two most expensive runs in the building. Analyst every 14 days. Scout once a week. Cache and reuse the last report." },
   { t:"The Guard runs before credits, always.", d:"It is the cheapest station in the studio and it stands directly in front of Magnific and Higgsfield, where the real money is spent." },
   { t:"Freeze the template after client one.", d:"Once a format works, the Director and the Engineer stop inventing and start filling in. Two expensive stations collapse into one cheap one — that is what makes this repeatable instead of artisanal." },
-  { t:"Know the number before you queue five more.", d:"Agent runs come out of your Claude allowance. The Team tab on the Mac records what every job cost and what the week is running at. Look at it on the way in, not after." },
+  { t:"Know the number before you queue five more.", d:"Agent runs come out of your Claude allowance. The Company app records what every job cost and what the week is running at. Look at it on the way in, not after." },
 ];
 
 const CO_BANDS = [
@@ -2975,7 +2975,7 @@ function renderCompany() {
 
   } else if (coTab === "staff") {
     b.innerHTML =
-      `<p class="co-note">Eight employees. Their job descriptions live in <b>~/.claude/agents/</b> on the Mac — that is where their standards are kept, and <b>what they still need taught</b> below is the list of what to add there next. You dispatch them from the Team tab in the local Studio.</p>` +
+      `<p class="co-note">Eight employees. Their job descriptions live in <b>~/.claude/agents/</b> on the Mac — that is where their standards are kept, and <b>what they still need taught</b> below is the list of what to add there next. You dispatch them from <b>The Company</b> &mdash; the separate app, where the desk lives.</p>` +
       `<div class="co-staff">` + CO_STAFF.map(e => `
         <div class="co-emp">
           <div class="hd">
@@ -4439,7 +4439,7 @@ const MAP_PILLARS = [
   { v: "journal",  n: "Journal",          g: "❧" },
   { v: "health",   n: "Health",           g: "✚" },
   { v: "fuel",     n: "Creative Fuel",    g: "✦" },
-  { v: "company",  n: "The Company",      g: "▩" },
+  { v: "company",  n: "The Playbook",     g: "▩" },
 ];
 function clip(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + "…" : s; }
 // readable text on top of whatever colour a project happens to be
