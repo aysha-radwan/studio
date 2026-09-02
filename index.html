@@ -516,6 +516,14 @@
   .jr-page img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; display: block; background: var(--panel-2); }
   .jr-page .ph { width: 30px; height: 30px; border-radius: 6px; background: var(--panel-2); flex-shrink: 0; }
   .jr-page.reading { color: var(--violet); border-color: rgba(191,169,242,0.4); cursor: default; }
+  .jr-page.waiting { color: var(--faint); border-style: dashed; }
+  .jr-scan-wait { color: var(--violet); }
+  .jr-scan-skip {
+    display: block; margin-top: 12px; background: none; border: none; padding: 0;
+    color: var(--faint); font: inherit; font-size: 12.5px; text-align: left;
+    text-decoration: underline; cursor: pointer;
+  }
+  .jr-scan-skip:hover { color: var(--peach); }
 
   .jr-scan-out { margin-top: 15px; }
   .jr-scan-label {
@@ -1714,6 +1722,7 @@
               <button class="jr-scan-go" id="jrScanGo" onclick="pickJrScan()">Photograph the page</button>
             </div>
             <div class="jr-scan-pages" id="jrScanPages"></div>
+            <div class="jr-scan-note jr-scan-wait" id="jrScanWait" hidden></div>
             <div class="jr-scan-out" id="jrScanOut" hidden>
               <div class="jr-scan-label">From the page</div>
               <textarea id="jrScanText" placeholder="What was on the page will appear here."></textarea>
@@ -1727,6 +1736,7 @@
                 <button onclick="saveJrScanKey()">Save</button>
               </div>
               <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key &rarr;</a>
+              <button class="jr-scan-skip" onclick="skipJrScanKey()">Not now &mdash; take the photo and let my Mac read it</button>
             </div>
             <input type="file" id="jrScanFile" accept="image/*" multiple hidden />
           </div>
@@ -2268,6 +2278,11 @@ async function renderJournal() {
     // gained one leading newline per save/load cycle and her writing crept downward
     const cut = splitScan(raw.replace(/^---\n[\s\S]*?---\n?/, "").replace(/^\n+/, ""));
     st.value = cut.scan;
+    const pg = raw.match(/^---\n[\s\S]*?\bpages:\s*(\d+)/);
+    const pd = raw.match(/^---\n[\s\S]*?\bpending:\s*([\d,\s]+)/);
+    const waiting = pd ? pd[1].split(",").map(x => parseInt(x, 10)).filter(Boolean) : [];
+    jrScans = []; jrScanDay = jrToday;
+    for (let i = 1; i <= (pg ? +pg[1] : 0); i++) jrScans.push({ n: i, url: null, pending: waiting.includes(i) });
     const parts = splitEntry(cut.rest);
     ta.value = parts.text;
     gt.value = parts.gfree;
@@ -2445,12 +2460,19 @@ async function saveJournal() {
   const scan = document.getElementById("jrScanText").value.replace(/\s+$/, "");
   const gfree = document.getElementById("jrGratText").value.replace(/\s+$/, "");
   const grats = gratValues().filter(Boolean);
-  if (!text.trim() && !scan.trim() && !grats.length && !gfree.trim()) { setJrSave(""); jrDirty = false; return; }
+  // jrScans matters here even when every other box is empty: a photographed page
+  // that couldn't be read has nothing to show yet, and the file is the ONLY place
+  // the `pending` list lives — skip the write and the Mac never learns about it.
+  if (!text.trim() && !scan.trim() && !grats.length && !gfree.trim() && !jrScans.length) {
+    setJrSave(""); jrDirty = false; return;
+  }
   // A page she wrote by hand counts exactly the same as one she typed.
   const written = (text.trim() + " " + scan.trim()).trim();
   const words = written ? written.split(/\s+/).length : 0;
+  const waiting = jrScans.filter(p => p.pending).map(p => p.n);
   const front = `---\ndate: ${jrToday}\nmode: ${jrMode || "free"}\nwords: ${words}\ngratitude: ${grats.length}`
-              + (jrScans.length ? `\npages: ${jrScans.length}` : "") + `\n---\n\n`;
+              + (jrScans.length ? `\npages: ${jrScans.length}` : "")
+              + (waiting.length ? `\npending: ${waiting.join(", ")}` : "") + `\n---\n\n`;
   let body = text;
   if (scan.trim()) body += (body.trim() ? "\n\n" : "") + `${SCAN_HEAD}\n` + scan;
   if (grats.length) body += `\n\n${GRAT_HEAD}\n` + grats.map((g, i) => `${i + 1}. ${g}`).join("\n");
@@ -2552,7 +2574,11 @@ function renderJrScan() {
   const go = document.getElementById("jrScanGo");
   if (!jrScanBusy) go.textContent = jrScans.length ? "Photograph another page" : "Photograph the page";
   const f = document.getElementById("jrScanFile");
-  f.onchange = () => { const files = [...f.files]; f.value = ""; if (files.length) readJrPages(files); };
+  f.onchange = () => {
+    const files = [...f.files]; f.value = "";
+    const skip = jrScanSkip; jrScanSkip = false;
+    if (files.length) readJrPages(files, skip);
+  };
 }
 
 function drawJrPages(status) {
@@ -2560,14 +2586,20 @@ function drawJrPages(status) {
   wrap.innerHTML = "";
   for (const p of jrScans) {
     const el = document.createElement("div");
-    el.className = "jr-page";
+    el.className = "jr-page" + (p.pending ? " waiting" : "");
     el.innerHTML = p.url ? `<img src="${p.url}" alt="" />` : `<span class="ph"></span>`;
     const t = document.createElement("span");
-    t.textContent = "Page " + p.n;
+    t.textContent = "Page " + p.n + (p.pending ? " · waiting" : "");
     el.appendChild(t);
     el.onclick = () => openBlob(CFG.brainRepo, scanPath(jrToday, p.n));
     wrap.appendChild(el);
   }
+  const waiting = jrScans.filter(p => p.pending).length;
+  const note = document.getElementById("jrScanWait");
+  note.hidden = !waiting;
+  if (waiting) note.textContent = waiting === 1
+    ? "One page is saved but not read yet — your Mac will type it up next time the laptop is on."
+    : `${waiting} pages are saved but not read yet — your Mac will type them up next time the laptop is on.`;
   if (status) {
     const el = document.createElement("div");
     el.className = "jr-page reading";
@@ -2579,15 +2611,25 @@ function drawJrPages(status) {
   }
 }
 
+let jrScanSkip = false;   // take the photo now, let the Mac read it later
+
 function pickJrScan() {
   if (jrScanBusy) return;
   scanErr("");
+  jrScanSkip = false;
   if (!aiKey()) {
     const box = document.getElementById("jrScanKey");
     box.hidden = false;
     document.getElementById("jrScanKeyIn").focus();
     return;
   }
+  document.getElementById("jrScanFile").click();
+}
+
+// Never leave her stuck behind a key at 6am — the photo is what matters.
+function skipJrScanKey() {
+  jrScanSkip = true;
+  document.getElementById("jrScanKey").hidden = true;
   document.getElementById("jrScanFile").click();
 }
 
@@ -2667,7 +2709,7 @@ async function transcribePage(b64jpeg) {
 
 // One page at a time, appended in the order she picked them, each saved as it lands
 // so a dropped connection halfway through never costs her a page.
-async function readJrPages(files) {
+async function readJrPages(files, skipRead) {
   jrScanBusy = true;
   scanErr("");
   const go = document.getElementById("jrScanGo");
@@ -2675,21 +2717,34 @@ async function readJrPages(files) {
   const out = document.getElementById("jrScanOut");
   const ta = document.getElementById("jrScanText");
   out.hidden = false;
-  let done = 0;
+  let done = 0, unread = null;
   try {
     for (const file of files) {
       const label = files.length > 1 ? `Reading page ${done + 1} of ${files.length}…` : "Reading…";
       go.textContent = label;
       drawJrPages(label);
+      // Get the photo safely stored FIRST, and claim its number before reading it —
+      // otherwise a failed read would let the next photo overwrite this one.
       const b64 = await shrinkToJpegB64(file);
       const n = jrScans.length + 1;
       await GH.putFileIn(CFG.brainRepo, scanPath(jrToday, n), b64, `journal: page photo ${jrToday}-${n}`);
-      const text = await transcribePage(b64);
-      jrScans.push({ n, url: "data:image/jpeg;base64," + b64 });
-      if (text && text !== "(nothing readable on this page)") {
-        ta.value = (ta.value.replace(/\s+$/, "") + (ta.value.trim() ? "\n\n" : "") + text);
-      }
+      const page = { n, url: "data:image/jpeg;base64," + b64, pending: true };
+      jrScans.push(page);
       if (!jrMode) { jrMode = "hand"; renderJrModes(); }
+      if (skipRead) {
+        // she chose to let the Mac do it
+      } else {
+        try {
+          const text = await transcribePage(b64);
+          page.pending = false;
+          if (text && text !== "(nothing readable on this page)") {
+            ta.value = (ta.value.replace(/\s+$/, "") + (ta.value.trim() ? "\n\n" : "") + text);
+          }
+        } catch (e) {
+          unread = e;                       // the page is safe; the Mac picks it up
+          if (e.key) { try { localStorage.removeItem(AI_KEY_LS); } catch (x) {} }
+        }
+      }
       drawJrPages();
       done++;
       jrDirty = true;
@@ -2698,15 +2753,16 @@ async function readJrPages(files) {
     }
   } catch (e) {
     drawJrPages();
-    scanErr(
-      e.key      ? "That key was rejected — tap the button again to paste a different one."
-    : e.message === "busy"    ? "Claude is rate-limited right now. Give it a minute and try again."
-    : e.message === "refused" ? "It wouldn't read that one. The photo is saved — you can type it yourself."
-    : e.message === "image"   ? "Couldn't open that photo. Try taking it again."
-    : "Couldn't read the page — check your connection. Anything already read is saved."
-    );
-    if (e.key) { try { localStorage.removeItem(AI_KEY_LS); } catch (x) {} }
+    scanErr(e.message === "image"
+      ? "Couldn't open that photo. Try taking it again."
+      : "Couldn't save the page — check your connection and try again.");
   } finally {
+    if (unread) scanErr(
+      unread.key ? "Your key was rejected, so the page is saved but not read yet — your Mac will type it up. Tap again to paste a new key."
+    : unread.message === "busy" ? "Claude is busy right now, so the page is saved but not read yet — your Mac will type it up."
+    : unread.message === "refused" ? "It wouldn't read that one here. The page is saved — your Mac will try, or you can type it yourself."
+    : "Couldn't read it here, so the page is saved but not read yet — your Mac will type it up when the laptop is next on."
+    );
     jrScanBusy = false;
     go.disabled = false;
     go.textContent = jrScans.length ? "Photograph another page" : "Photograph the page";
