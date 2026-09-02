@@ -2661,8 +2661,15 @@ function saveJrScanKey() {
   if (!v) return say("The box is empty \u2014 paste your Anthropic key first.");
   if (/^(gh[pousr]_|github_pat_)/.test(v))
     return say("That\u2019s your GitHub key \u2014 the one that unlocks the studio. This box wants your Anthropic key, which starts with sk-ant-.");
+  // The console lists a key as sk-ant-api03-8Mo...fwAA — a masked preview with real
+  // dots in it, which looks copyable and isn't. Catch that before it costs her a
+  // failed page and a confusing "rejected".
+  if (v.includes("..") || v.includes("\u2026"))
+    return say("That\u2019s the shortened version the console displays, not the key itself \u2014 the real one has no dots in the middle. A key is only shown once, when you create it, so make a new one and copy it right then.");
   if (!/^sk-ant-\S{20,}$/.test(v))
     return say("An Anthropic key starts with sk-ant- and has no spaces. Copy the whole thing from console.anthropic.com.");
+  if (v.length < 80)
+    return say("That looks too short for a full key \u2014 they run past a hundred characters. Copy the whole value shown when you create it.");
   say("");
   try { localStorage.setItem(AI_KEY_LS, v); } catch (e) {}
   inp.value = "";
