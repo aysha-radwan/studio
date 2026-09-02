@@ -1449,14 +1449,29 @@
     .side-brand .mark { width: 104px; margin-bottom: 0; }
     .side-brand h1 { font-size: 19px; }
     .side-brand:after { display: none; }
-    .side-nav { gap: 6px; padding-bottom: 2px; }
+    /* One row that scrolls sideways, not a five-row wall of buttons.
+       The scrollbar-hiding rule below always intended this — `flex-wrap: wrap`
+       from the desktop rule was simply never unset, so thirteen pills stacked
+       up and ate a third of the screen before any content. */
+    .side-nav {
+      gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      margin: 0 -16px; padding: 2px 16px 4px;   /* bleed to the screen edges */
+    }
     .side-nav::-webkit-scrollbar { display: none; }
     .nav-item { padding: 7px 11px; font-size: 13px; gap: 7px; }
     .nav-item .nic { font-size: 13px; width: 14px; }
     .nav-item.active { border-color: rgba(226,97,103,0.4); }
     .side-note, .side-foot, .link-phone { display: none; }
     .main { min-height: auto; }
-    header { padding: 16px 20px 12px; }
+    /* Not sticky on a phone. An ancestor clips overflow-x, which quietly kills
+       position:sticky here — so the translucent title bar stopped pinning under
+       the nav and instead sat in the middle of the page with the writing
+       showing through it. Static is honest, and the active nav pill already
+       says which view she's on. */
+    header { position: static; padding: 14px 20px 11px; }
     header h2 { font-size: 19px; }
     .toolbar, .hint, .view-intro, .mc-hero, .mc-stats, .mc-sec-head,
     .mc-grid, .board, .fuel-grid, .fuel-h, .fuel-sub, .docs-wrap { padding-left: 20px; padding-right: 20px; }
@@ -2043,6 +2058,7 @@ function switchView(name) {
   document.querySelectorAll(".view").forEach(v => { v.hidden = (v.id !== "view-" + name); });
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === name));
   document.getElementById("viewTitle").textContent = VIEW_TITLES[name] || "Studio";
+  revealActiveNav();
   if (name === "overview") renderOverview();
   if (name === "map") renderMap();
   if (name === "plan") renderPlan();
@@ -4516,6 +4532,16 @@ function startOrrery(){
 
 // The page title sticks directly under the top bar, whose height changes when
 // the nav wraps — keep the offset in a variable rather than guessing it.
+// On a phone the nav is one sideways-scrolling row, so the pill she is on can
+// be off-screen. Bring it into view whenever the view changes.
+function revealActiveNav(){
+  const nav = document.querySelector(".side-nav");
+  const act = nav && nav.querySelector(".nav-item.active");
+  if (!act || nav.scrollWidth <= nav.clientWidth) return;
+  const l = act.offsetLeft - (nav.clientWidth - act.offsetWidth) / 2;
+  nav.scrollTo({ left: Math.max(0, l), behavior: "auto" });
+}
+
 function trackTopBarHeight(){
   const bar = document.querySelector(".sidebar");
   if (!bar) return;
@@ -5078,10 +5104,10 @@ function showKeyGate(msg = "") {
             const tok = extractKey(hit.data);
             if (tok) {
               stopCam();
-              GH.token = tok;
-              try { localStorage.setItem("studio_gh_token", tok); } catch (e) {}
-              g.remove();
-              loadData().then(bootView);
+              kgErr().textContent = "Checking that code\u2026";
+              adoptKey(tok).then((ok) => {
+                if (!ok) kgErr().textContent = "That code didn\u2019t work — it may be old. Make a fresh one on the Mac.";
+              });
               return;
             }
           }
@@ -5112,11 +5138,39 @@ function loadScript(src) {
 }
 
 // Accepts either a full studio link (…#key=TOKEN) or a bare key.
+// A GitHub token, and nothing else. Every path that accepts a key checks this —
+// the QR scanner and the #key= link used to skip it, which is how the app ended
+// up storing its own URL as her key and locking her out of her studio.
+const KEY_RE = /^(gh[pousr]_|github_pat_)[A-Za-z0-9_]{20,}$/;
+const looksLikeKey = (v) => KEY_RE.test((v || "").trim());
+
 function extractKey(text) {
   const s = (text || "").trim();
   const m = s.match(/#key=(.+)$/);
-  if (m) { try { return decodeURIComponent(m[1]).trim(); } catch (e) { return m[1].trim(); } }
-  return /^gh[pousr]_|^github_pat_/.test(s) ? s : "";
+  let v = s;
+  if (m) { try { v = decodeURIComponent(m[1]).trim(); } catch (e) { v = m[1].trim(); } }
+  return looksLikeKey(v) ? v : "";
+}
+
+// Take a key from anywhere — paste, QR, a link handed over from the Mac — but
+// only KEEP it once GitHub has actually accepted it. Nothing unverified is ever
+// written to storage.
+async function adoptKey(tok) {
+  if (!looksLikeKey(tok)) return false;
+  const prev = GH.token;
+  GH.token = tok;
+  try {
+    const data = await GH.getData();
+    try { localStorage.setItem("studio_gh_token", tok); } catch (e) {}
+    const g = document.getElementById("keyGate");
+    if (g) g.remove();
+    adoptState(data);
+    bootView();
+    return true;
+  } catch (e) {
+    GH.token = prev;
+    return false;
+  }
 }
 
 function openLinkPhone() {
@@ -5180,18 +5234,27 @@ document.getElementById("linkPhoneBtn").onclick = openLinkPhone;
 (function claimHandedKey() {
   const m = location.hash.match(/^#key=(.+)$/);
   if (!m) return;
-  const tok = decodeURIComponent(m[1]).trim();
+  let tok = "";
+  try { tok = decodeURIComponent(m[1]).trim(); } catch (e) { tok = m[1].trim(); }
   history.replaceState(null, "", location.pathname + location.search);
-  if (!tok) return;
-  GH.token = tok;
-  try { localStorage.setItem("studio_gh_token", tok); } catch (e) {}
+  if (!looksLikeKey(tok)) return;      // never store something that isn't a key
+  GH.token = tok;                      // boot below verifies it before persisting
+  window.__handedKey = tok;
 })();
 
 // boot
 // Always-fresh: register a network-first service worker so the app never serves a stale cached version.
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js').catch(() => {}); }
 
-if (GH.token) { loadData().then(bootView); }
+// A stored value that isn't even key-shaped can only confuse her — the gate would
+// keep saying "your key was rejected" about something that was never a key.
+if (GH.token && !looksLikeKey(GH.token)) {
+  try { localStorage.removeItem("studio_gh_token"); } catch (e) {}
+  GH.token = "";
+}
+if (window.__handedKey) {
+  adoptKey(window.__handedKey).then((ok) => { if (!ok) showKeyGate("That link\u2019s key didn\u2019t work — paste yours instead."); });
+} else if (GH.token) { loadData().then(bootView); }
 else { showKeyGate(); }
 </script>
 </body>
