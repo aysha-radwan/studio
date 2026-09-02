@@ -457,16 +457,17 @@
   @media (min-width: 1180px) {
     .jr-wrap { max-width: 1460px; display: grid; align-items: start;
                grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); column-gap: 28px; }
-    .jr-head, .jr-modes { grid-column: 1 / -1; }
+    .jr-head, .jr-modes, .jr-scan { grid-column: 1 / -1; }
+    .jr-scan { grid-row: 3; }
     /* the writing area fills whatever height the row ends up being, so there is
        never dead space under it when the gratitude panel is the taller of the two */
-    .jr-text, .jr-split  { grid-column: 1; grid-row: 3; align-self: stretch; }
+    .jr-text, .jr-split  { grid-column: 1; grid-row: 4; align-self: stretch; }
     .jr-text             { min-height: 64vh; height: 100%; }
     .jr-split            { align-content: stretch; }
     .jr-split textarea   { min-height: 56vh; height: 100%; }
     /* the panel matches the writing column's height; "in your own words" takes up
        whatever slack is left, so neither column ends in dead space */
-    .jr-grat             { grid-column: 2; grid-row: 3; margin-top: 0; align-self: stretch;
+    .jr-grat             { grid-column: 2; grid-row: 4; margin-top: 0; align-self: stretch;
                            display: flex; flex-direction: column; }
     .jr-grat-free        { display: flex; flex-direction: column; flex: 1 1 auto; }
     .jr-grat-free textarea { flex: 1 1 auto; min-height: 150px; }
@@ -484,6 +485,75 @@
     .jr-grat-grid { grid-template-columns: 1fr; gap: 2px; }
     .jr-g input { font-size: 16px; }   /* 16px stops iOS zooming on focus */
     .jr-grat-free textarea { font-size: 16px; }
+  }
+
+  /* ---------- The page (handwriting) ----------
+     She journals by hand some mornings. This photographs the page and types it up
+     so the writing still reaches the Sunday reflection. Quiet by default — a single
+     line and a button until there is actually something to show. */
+  .jr-scan {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px 18px; margin-bottom: 16px;
+  }
+  .jr-scan-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .jr-scan-t { font-family: var(--serif); font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .jr-scan-s { font-size: 12.5px; color: var(--faint); margin-top: 3px; line-height: 1.45; }
+  .jr-scan-go {
+    margin-left: auto; background: var(--panel-2); color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 15px;
+    font: inherit; font-size: 13.5px; cursor: pointer; white-space: nowrap;
+  }
+  .jr-scan-go:hover { border-color: var(--peach); color: var(--peach); }
+  .jr-scan-go[disabled] { opacity: 0.55; cursor: default; border-color: var(--line); color: var(--faint); }
+
+  .jr-scan-pages { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .jr-page {
+    display: flex; align-items: center; gap: 8px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 10px; padding: 5px 11px 5px 5px;
+    font-size: 12.5px; color: var(--muted); cursor: pointer;
+  }
+  .jr-page:hover { border-color: var(--peach); color: var(--peach); }
+  .jr-page img { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; display: block; background: var(--panel-2); }
+  .jr-page .ph { width: 30px; height: 30px; border-radius: 6px; background: var(--panel-2); flex-shrink: 0; }
+  .jr-page.reading { color: var(--violet); border-color: rgba(191,169,242,0.4); cursor: default; }
+
+  .jr-scan-out { margin-top: 15px; }
+  .jr-scan-label {
+    font-size: 12px; letter-spacing: 0.9px; text-transform: uppercase;
+    color: var(--faint); margin-bottom: 9px;
+  }
+  .jr-scan-out textarea {
+    width: 100%; min-height: 150px; background: var(--bg); color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 11px;
+    padding: 14px 15px; font: inherit; font-size: 14.5px; line-height: 1.68;
+    resize: vertical; outline: none;
+  }
+  .jr-scan-out textarea:focus { border-color: var(--peach); }
+  .jr-scan-note { font-size: 12px; color: var(--faint); margin-top: 8px; line-height: 1.5; }
+  .jr-scan-err { color: #f0897a; }
+
+  /* pasting the key, asked for only at the moment it is first needed */
+  .jr-scan-key { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+  .jr-scan-key p { font-size: 12.5px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+  .jr-scan-key .row { display: flex; gap: 8px; }
+  .jr-scan-key input {
+    flex: 1; min-width: 0; background: var(--bg); color: var(--ink-2);
+    border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+    font: inherit; font-size: 14px; outline: none;
+  }
+  .jr-scan-key input:focus { border-color: var(--peach); }
+  .jr-scan-key button {
+    background: var(--peach); color: #1a0d0e; border: none; border-radius: 10px;
+    padding: 10px 16px; font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .jr-scan-key a { color: var(--violet); font-size: 12.5px; text-decoration: none; display: inline-block; margin-top: 9px; }
+  .jr-scan-key a:hover { text-decoration: underline; }
+
+  @media (max-width: 760px) {
+    .jr-scan { padding: 14px 15px; }
+    .jr-scan-go { margin-left: 0; width: 100%; padding: 12px; font-size: 14.5px; }
+    .jr-scan-out textarea { font-size: 16px; }   /* 16px stops iOS zooming on focus */
+    .jr-scan-key input { font-size: 16px; }
   }
 
   /* ---------- The Plan ---------- */
@@ -1633,6 +1703,34 @@
 
           <div class="jr-modes" id="jrModes"></div>
 
+          <!-- Some mornings she writes on paper. Photograph the page and it gets typed
+               up here, so handwritten days still reach the Sunday reflection. -->
+          <div class="jr-scan">
+            <div class="jr-scan-top">
+              <div>
+                <div class="jr-scan-t">Wrote it by hand?</div>
+                <div class="jr-scan-s">Photograph the page and it&rsquo;ll be typed up here, exactly as you wrote it.</div>
+              </div>
+              <button class="jr-scan-go" id="jrScanGo" onclick="pickJrScan()">Photograph the page</button>
+            </div>
+            <div class="jr-scan-pages" id="jrScanPages"></div>
+            <div class="jr-scan-out" id="jrScanOut" hidden>
+              <div class="jr-scan-label">From the page</div>
+              <textarea id="jrScanText" placeholder="What was on the page will appear here."></textarea>
+              <div class="jr-scan-note">Fix anything it misread &mdash; this is what gets saved.</div>
+            </div>
+            <div class="jr-scan-note jr-scan-err" id="jrScanErr" hidden></div>
+            <div class="jr-scan-key" id="jrScanKey" hidden>
+              <p>Reading your handwriting uses Claude. Paste an Anthropic key once &mdash; it stays in this browser only, like your studio key.</p>
+              <div class="row">
+                <input type="password" id="jrScanKeyIn" placeholder="sk-ant-&hellip;" autocomplete="off" />
+                <button onclick="saveJrScanKey()">Save</button>
+              </div>
+              <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key &rarr;</a>
+            </div>
+            <input type="file" id="jrScanFile" accept="image/*" multiple hidden />
+          </div>
+
           <textarea id="jrText" class="jr-text" placeholder="Start anywhere. It's allowed to be ugly."></textarea>
 
           <div class="jr-split" id="jrSplit" hidden>
@@ -2112,14 +2210,29 @@ const jrKey = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0"
 const jrPath = (k) => `journal/${k}.md`;
 let jrToday = null, jrMode = null, jrTimer = null, jrLoaded = false, jrDirty = false;
 
-function jrModeName(id) { const m = JR_MODES.find(x => x.id === id); return m ? m.name : ""; }
+function jrModeName(id) {
+  if (id === "hand") return "By hand";
+  const m = JR_MODES.find(x => x.id === id); return m ? m.name : "";
+}
 
 const GRAT_HEAD = "## Grateful for";
 const GRAT_FREE_HEAD = "## More on that";
+const SCAN_HEAD = "## From the page";
 const GRAT_N = 10;
 
-// One file per day, three parts: the morning writing, the ten lines, then whatever
-// she wanted to say at more length about any of them.
+// Lift the transcribed handwriting out first, wherever it sits — the section runs
+// until the next "## " heading. What's left is the file splitEntry already knew.
+function splitScan(body) {
+  const i = body.indexOf(SCAN_HEAD);
+  if (i < 0) return { rest: body, scan: "" };
+  const after = body.slice(i + SCAN_HEAD.length);
+  const m = after.match(/\n## /);
+  if (!m) return { rest: body.slice(0, i), scan: after.trim() };
+  return { rest: body.slice(0, i) + after.slice(m.index + 1), scan: after.slice(0, m.index).trim() };
+}
+
+// One file per day, four parts: the morning writing (typed or photographed), the
+// ten lines, then whatever she wanted to say at more length about any of them.
 function splitEntry(body) {
   let text = body, grats = [], gfree = "";
   const gi = body.lastIndexOf(GRAT_HEAD);
@@ -2142,23 +2255,29 @@ async function renderJournal() {
     new Date().toLocaleDateString(undefined, { weekday:"long", month:"long", day:"numeric" });
   renderJrModes();
   renderJrStrip();
-  if (jrLoaded) return;
+  if (jrLoaded) { renderJrScan(); return; }
   const ta = document.getElementById("jrText");
   const gt = document.getElementById("jrGratText");
+  const st = document.getElementById("jrScanText");
   let grats = [];
   try {
     const raw = b64decodeUtf8(await GH.getB64(CFG.brainRepo, jrPath(jrToday)));
     const m = raw.match(/^---\n[\s\S]*?\bmode:\s*(\w+)[\s\S]*?---\n?/);
     if (m) { jrMode = m[1]; renderJrModes(); }
-    const parts = splitEntry(raw.replace(/^---\n[\s\S]*?---\n?/, ""));
+    // trim the blank line the frontmatter leaves behind — without this the page
+    // gained one leading newline per save/load cycle and her writing crept downward
+    const cut = splitScan(raw.replace(/^---\n[\s\S]*?---\n?/, "").replace(/^\n+/, ""));
+    st.value = cut.scan;
+    const parts = splitEntry(cut.rest);
     ta.value = parts.text;
     gt.value = parts.gfree;
     grats = parts.grats;
-  } catch (e) { ta.value = ""; gt.value = ""; }   // nothing written yet today
+  } catch (e) { ta.value = ""; gt.value = ""; st.value = ""; }   // nothing written yet today
   renderJrGrat(grats);
+  renderJrScan();
   applyModeUI();
   jrLoaded = true;
-  for (const el of [ta, gt, document.getElementById("jrSplitA"), document.getElementById("jrSplitB")]) {
+  for (const el of [ta, gt, st, document.getElementById("jrSplitA"), document.getElementById("jrSplitB")]) {
     el.oninput = () => touchJournal();
     el.onblur = () => { if (jrDirty) { clearTimeout(jrTimer); saveJournal(); } };
   }
@@ -2323,12 +2442,17 @@ function setJrSave(t, on) {
 
 async function saveJournal() {
   const text = entryText();
+  const scan = document.getElementById("jrScanText").value.replace(/\s+$/, "");
   const gfree = document.getElementById("jrGratText").value.replace(/\s+$/, "");
   const grats = gratValues().filter(Boolean);
-  if (!text.trim() && !grats.length && !gfree.trim()) { setJrSave(""); jrDirty = false; return; }
-  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  const front = `---\ndate: ${jrToday}\nmode: ${jrMode || "free"}\nwords: ${words}\ngratitude: ${grats.length}\n---\n\n`;
+  if (!text.trim() && !scan.trim() && !grats.length && !gfree.trim()) { setJrSave(""); jrDirty = false; return; }
+  // A page she wrote by hand counts exactly the same as one she typed.
+  const written = (text.trim() + " " + scan.trim()).trim();
+  const words = written ? written.split(/\s+/).length : 0;
+  const front = `---\ndate: ${jrToday}\nmode: ${jrMode || "free"}\nwords: ${words}\ngratitude: ${grats.length}`
+              + (jrScans.length ? `\npages: ${jrScans.length}` : "") + `\n---\n\n`;
   let body = text;
+  if (scan.trim()) body += (body.trim() ? "\n\n" : "") + `${SCAN_HEAD}\n` + scan;
   if (grats.length) body += `\n\n${GRAT_HEAD}\n` + grats.map((g, i) => `${i + 1}. ${g}`).join("\n");
   if (gfree.trim()) body += `\n\n${GRAT_FREE_HEAD}\n` + gfree;
   body += "\n";
@@ -2336,7 +2460,7 @@ async function saveJournal() {
     await GH.putFileIn(CFG.brainRepo, jrPath(jrToday), b64encodeUtf8(front + body), `journal: ${jrToday}`);
     jrDirty = false;
     setJrSave("Saved", true);
-    state.journal.days[jrToday] = { mode: jrMode || "free", words, gratitude: grats.length };
+    state.journal.days[jrToday] = { mode: jrMode || "free", words, gratitude: grats.length, pages: jrScans.length };
     renderJrStrip();
     await GH.putData(state);
   } catch (e) {
@@ -2355,7 +2479,7 @@ function renderJrStrip() {
     const dot = document.createElement("i");
     if (days[k]) dot.classList.add("w");
     if (k === jrToday) dot.classList.add("t");
-    dot.title = k + (days[k] ? ` · ${jrModeName(days[k].mode)}${days[k].gratitude ? ` · ${days[k].gratitude} grateful` : ""}` : "");
+    dot.title = k + (days[k] ? ` · ${jrModeName(days[k].mode)}${days[k].pages ? ` · ${days[k].pages} page${days[k].pages > 1 ? "s" : ""} photographed` : ""}${days[k].gratitude ? ` · ${days[k].gratitude} grateful` : ""}` : "");
     strip.appendChild(dot);
   }
 }
@@ -2372,10 +2496,221 @@ function toggleJrPast() {
     const row = document.createElement("div");
     row.className = "jr-row";
     const pretty = new Date(k + "T12:00:00").toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric", year:"numeric" });
-    const bits = [jrModeName(info.mode), info.words ? info.words + " words" : "", info.gratitude ? info.gratitude + " grateful" : ""].filter(Boolean);
+    const bits = [jrModeName(info.mode), info.words ? info.words + " words" : "",
+                  info.pages ? info.pages + (info.pages > 1 ? " pages" : " page") + " photographed" : "",
+                  info.gratitude ? info.gratitude + " grateful" : ""].filter(Boolean);
     row.innerHTML = `<span class="jr-rd">${esc(pretty)}</span><span class="jr-rm">${esc(bits.join(" · "))}</span>`;
     row.onclick = () => openBlob(CFG.brainRepo, jrPath(k));
     list.appendChild(row);
+  }
+}
+
+// ---------- The page (photographed handwriting) ----------
+// Some mornings she writes on paper. The photo goes to the brain repo beside the
+// day's entry (so the page itself is kept, not just the words), and Claude types it
+// up into the "From the page" section — which the Sunday reflection then reads like
+// any other writing. The key is hers, pasted once, and never leaves this browser.
+const AI_KEY_LS  = "studio_ai_key";
+const SCAN_MODEL = "claude-opus-5";
+const SCAN_MAX_PX = 1600;              // enough for handwriting, small enough to send
+const scanPath = (k, n) => `journal/scans/${k}-${n}.jpg`;
+
+const SCAN_PROMPT = [
+  "This is a photo of a page from my handwritten journal. Transcribe it exactly as written.",
+  "",
+  "- Return only the transcription. No preamble, no commentary, no headings, no code fences.",
+  "- Keep my line breaks and paragraph breaks, my spelling and my punctuation. Do not tidy, correct, reorder or smooth anything out.",
+  "- Transcribe in whatever language the page is written in — English, Arabic, or both in the same page. Never translate.",
+  "- If a word is genuinely unreadable, put [?] where it goes. Do not guess at what I probably meant.",
+  "- Ignore printed page furniture: ruled lines, dates pre-printed on the page, page numbers.",
+  "- If the page has nothing readable on it, reply with exactly: (nothing readable on this page)",
+].join("\n");
+
+let jrScans = [];          // [{ n, url }] — pages photographed for today
+let jrScanDay = null;      // which day jrScans belongs to
+let jrScanBusy = false;
+
+function aiKey() { try { return localStorage.getItem(AI_KEY_LS) || ""; } catch (e) { return ""; } }
+
+function scanErr(msg) {
+  const el = document.getElementById("jrScanErr");
+  el.textContent = msg || "";
+  el.hidden = !msg;
+}
+
+// Today's pages: the ones taken in this session keep their thumbnail, the rest are
+// listed from the repo so they survive a reload.
+function renderJrScan() {
+  if (jrScanDay !== jrToday) { jrScans = []; jrScanDay = jrToday; }
+  const out = document.getElementById("jrScanOut");
+  out.hidden = !document.getElementById("jrScanText").value.trim() && !jrScans.length;
+  if (!jrScans.length) {
+    const known = ((state.journal && state.journal.days[jrToday]) || {}).pages || 0;
+    for (let i = 1; i <= known; i++) jrScans.push({ n: i, url: null });
+  }
+  drawJrPages();
+  const go = document.getElementById("jrScanGo");
+  if (!jrScanBusy) go.textContent = jrScans.length ? "Photograph another page" : "Photograph the page";
+  const f = document.getElementById("jrScanFile");
+  f.onchange = () => { const files = [...f.files]; f.value = ""; if (files.length) readJrPages(files); };
+}
+
+function drawJrPages(status) {
+  const wrap = document.getElementById("jrScanPages");
+  wrap.innerHTML = "";
+  for (const p of jrScans) {
+    const el = document.createElement("div");
+    el.className = "jr-page";
+    el.innerHTML = p.url ? `<img src="${p.url}" alt="" />` : `<span class="ph"></span>`;
+    const t = document.createElement("span");
+    t.textContent = "Page " + p.n;
+    el.appendChild(t);
+    el.onclick = () => openBlob(CFG.brainRepo, scanPath(jrToday, p.n));
+    wrap.appendChild(el);
+  }
+  if (status) {
+    const el = document.createElement("div");
+    el.className = "jr-page reading";
+    el.innerHTML = `<span class="ph"></span>`;
+    const t = document.createElement("span");
+    t.textContent = status;
+    el.appendChild(t);
+    wrap.appendChild(el);
+  }
+}
+
+function pickJrScan() {
+  if (jrScanBusy) return;
+  scanErr("");
+  if (!aiKey()) {
+    const box = document.getElementById("jrScanKey");
+    box.hidden = false;
+    document.getElementById("jrScanKeyIn").focus();
+    return;
+  }
+  document.getElementById("jrScanFile").click();
+}
+
+function saveJrScanKey() {
+  const inp = document.getElementById("jrScanKeyIn");
+  const v = inp.value.trim();
+  if (!v) return;
+  try { localStorage.setItem(AI_KEY_LS, v); } catch (e) {}
+  inp.value = "";
+  document.getElementById("jrScanKey").hidden = true;
+  document.getElementById("jrScanFile").click();
+}
+
+// Phone photos are 4000px and several MB. Shrink before anything else — it's what
+// makes this fast on cellular, and the long edge is all the detail handwriting needs.
+// createImageBitmap honours EXIF rotation; the <img> fallback is for older Safari.
+async function shrinkToJpegB64(file) {
+  let src, w, h;
+  if (window.createImageBitmap) {
+    try { src = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+    catch (e) { src = null; }
+  }
+  if (src) { w = src.width; h = src.height; }
+  else {
+    src = await new Promise((res, rej) => {
+      const img = new Image(), u = URL.createObjectURL(file);
+      img.onload = () => { URL.revokeObjectURL(u); res(img); };
+      img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("image")); };
+      img.src = u;
+    });
+    w = src.naturalWidth; h = src.naturalHeight;
+  }
+  const scale = Math.min(1, SCAN_MAX_PX / Math.max(w, h));
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * scale); c.height = Math.round(h * scale);
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.drawImage(src, 0, 0, c.width, c.height);
+  if (src.close) src.close();
+  return c.toDataURL("image/jpeg", 0.85).split(",")[1];
+}
+
+async function askClaude(body, beta) {
+  return fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-api-key": aiKey(),
+      "anthropic-version": "2023-06-01",
+      "anthropic-dangerous-direct-browser-access": "true",
+      ...(beta ? { "anthropic-beta": beta } : {}),
+    },
+    body: JSON.stringify(body),
+  });
+}
+
+async function transcribePage(b64jpeg) {
+  const msgs = [{ role: "user", content: [
+    { type: "image", source: { type: "base64", media_type: "image/jpeg", data: b64jpeg } },
+    { type: "text", text: SCAN_PROMPT },
+  ] }];
+  const base = { model: SCAN_MODEL, max_tokens: 4000, messages: msgs };
+  let r = await askClaude(
+    { ...base, output_config: { effort: "medium" }, fallbacks: "default" },
+    "server-side-fallback-2026-07-01"
+  );
+  // A 400 means the request shape was refused, not her writing. She has no console
+  // on her phone, so fall back to the plainest body the API has always accepted.
+  if (r.status === 400) r = await askClaude(base);
+  if (r.status === 401 || r.status === 403) { const e = new Error("key"); e.key = true; throw e; }
+  if (r.status === 429) throw new Error("busy");
+  if (!r.ok) throw new Error("read " + r.status);
+  const j = await r.json();
+  if (j.stop_reason === "refusal") throw new Error("refused");
+  return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
+}
+
+// One page at a time, appended in the order she picked them, each saved as it lands
+// so a dropped connection halfway through never costs her a page.
+async function readJrPages(files) {
+  jrScanBusy = true;
+  scanErr("");
+  const go = document.getElementById("jrScanGo");
+  go.disabled = true;
+  const out = document.getElementById("jrScanOut");
+  const ta = document.getElementById("jrScanText");
+  out.hidden = false;
+  let done = 0;
+  try {
+    for (const file of files) {
+      const label = files.length > 1 ? `Reading page ${done + 1} of ${files.length}…` : "Reading…";
+      go.textContent = label;
+      drawJrPages(label);
+      const b64 = await shrinkToJpegB64(file);
+      const n = jrScans.length + 1;
+      await GH.putFileIn(CFG.brainRepo, scanPath(jrToday, n), b64, `journal: page photo ${jrToday}-${n}`);
+      const text = await transcribePage(b64);
+      jrScans.push({ n, url: "data:image/jpeg;base64," + b64 });
+      if (text && text !== "(nothing readable on this page)") {
+        ta.value = (ta.value.replace(/\s+$/, "") + (ta.value.trim() ? "\n\n" : "") + text);
+      }
+      if (!jrMode) { jrMode = "hand"; renderJrModes(); }
+      drawJrPages();
+      done++;
+      jrDirty = true;
+      clearTimeout(jrTimer);
+      await saveJournal();
+    }
+  } catch (e) {
+    drawJrPages();
+    scanErr(
+      e.key      ? "That key was rejected — tap the button again to paste a different one."
+    : e.message === "busy"    ? "Claude is rate-limited right now. Give it a minute and try again."
+    : e.message === "refused" ? "It wouldn't read that one. The photo is saved — you can type it yourself."
+    : e.message === "image"   ? "Couldn't open that photo. Try taking it again."
+    : "Couldn't read the page — check your connection. Anything already read is saved."
+    );
+    if (e.key) { try { localStorage.removeItem(AI_KEY_LS); } catch (x) {} }
+  } finally {
+    jrScanBusy = false;
+    go.disabled = false;
+    go.textContent = jrScans.length ? "Photograph another page" : "Photograph the page";
+    out.hidden = !ta.value.trim() && !jrScans.length;
   }
 }
 
