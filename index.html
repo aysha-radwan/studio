@@ -1982,7 +1982,7 @@ function adoptState(fresh, refreshView = false) {
   if (!state.health.log) state.health.log = {};
   if (!state.cycle) state.cycle = {};
   if (!state.cycle.removal) state.cycle.removal = "2026-08-04";   // Mirena out, after 6 years
-  if (!state.cycle.days) state.cycle.days = {};   // "YYYY-MM-DD" -> { b, e, m, body[], n }
+  if (!state.cycle.days) state.cycle.days = {};   // "YYYY-MM-DD" -> { b[], e[], m[], body[], ctx[], n }
   if (!Array.isArray(state.decisions)) state.decisions = [];
   if (!state.journal) state.journal = {};
   if (!state.journal.days) state.journal.days = {};   // "YYYY-MM-DD" -> { mode, words }
@@ -3723,6 +3723,25 @@ const CY_CTX = ["Grief wave", "Missing Dad", "Barely slept", "Long work day", "T
                 "Unwell", "Trained hard", "Big social day", "Money/admin stress", "A good day",
                 "Nothing unusual"];
 const CY_ENERGY_LBL = { 1: "empty", 2: "low", 3: "okay", 4: "good", 5: "flying" };
+
+// EVERY row is multi-select. A day can spot in the morning and bleed by evening,
+// be flat and angry at once, crash at 11 and be fine by six — one chip per row
+// forced her to pick which of those to leave out. Bleeding, energy and mood used
+// to be single values, so read them all through cyArr(): older days still hold a
+// bare number or string and must keep working untouched.
+const cyArr = (v) => (v === undefined || v === null) ? [] : (Array.isArray(v) ? v : [v]);
+// Downstream still needs one number per day: the heaviest flow colours the dot and
+// decides where a period started, the lowest energy is what makes a day a hard one.
+const cyBleedMax = (d) => cyArr(d && d.b).reduce((m, n) => Math.max(m, +n || 0), 0);
+const cyEnergyLow = (d) => { const e = cyArr(d && d.e).map(Number); return e.length ? Math.min(...e) : 0; };
+const cyAnything = (d) => !!(d && (cyArr(d.b).length || cyArr(d.e).length || cyArr(d.m).length
+  || (d.body || []).length || (d.ctx || []).length || d.n || d.mn || d.bn));
+
+function cyToggle(d, field, v) {
+  const cur = cyArr(d[field]);
+  const next = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v];
+  if (next.length) d[field] = next; else delete d[field];
+}
 // The five-month runway — the same map as the guide, one line each.
 const CY_RUNWAY = [
   { ym: "2026-08", m: "Aug", l: "Settling. Hormone clears in a week." },
@@ -3767,14 +3786,14 @@ function cyToday() {
 function cyPeriodStarts() {
   const today = cyKey();
   const keys = Object.keys(state.cycle.days)
-    .filter(k => k <= today && (state.cycle.days[k].b || 0) >= 2).sort();
+    .filter(k => k <= today && cyBleedMax(state.cycle.days[k]) >= 2).sort();
   const starts = [];
   for (const k of keys) {
     const prev = starts.length ? starts[starts.length - 1] : null;
     const d = cyParse(k);
     const y = cyKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1));
     const y2 = cyKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() - 2));
-    const bled = (x) => ((state.cycle.days[x] || {}).b || 0) >= 2;
+    const bled = (x) => cyBleedMax(state.cycle.days[x]) >= 2;
     if (!bled(y) && !bled(y2) && (!prev || cyDaysBetween(prev, k) > 10)) starts.push(k);
   }
   return starts;
@@ -3832,19 +3851,21 @@ function renderCycle() {
       <div class="cy-row">
         <div class="cy-lbl">Bleeding</div>
         <div class="cy-chips" id="cyBleed">${CY_BLEED.map(b => `
-          <button class="cy-chip ${t.b === b.v ? "on" : ""}" data-v="${b.v}">${b.t}</button>`).join("")}</div>
+          <button class="cy-chip ${cyArr(t.b).includes(b.v) ? "on" : ""}" data-v="${b.v}">${b.t}</button>`).join("")}</div>
       </div>
       <div class="cy-row">
         <div class="cy-lbl">Energy</div>
         <div class="cy-energy" id="cyEnergy">
-          ${[1, 2, 3, 4, 5].map(n => `<button class="cy-e ${t.e === n ? "on" : ""}" data-v="${n}">${n}</button>`).join("")}
-          <span class="cy-e-lbl">${t.e ? esc(CY_ENERGY_LBL[t.e]) : "1 empty · 5 flying"}</span>
+          ${[1, 2, 3, 4, 5].map(n => `<button class="cy-e ${cyArr(t.e).includes(n) ? "on" : ""}" data-v="${n}">${n}</button>`).join("")}
+          <span class="cy-e-lbl">${cyArr(t.e).length
+            ? esc(cyArr(t.e).map(Number).sort((a, b) => a - b).map(n => CY_ENERGY_LBL[n]).join(" · "))
+            : "1 empty · 5 flying"}</span>
         </div>
       </div>
       <div class="cy-row">
         <div class="cy-lbl">Mood — the weather, not a verdict</div>
         <div class="cy-chips" id="cyMood">${CY_MOOD.map(m => `
-          <button class="cy-chip v ${t.m === m ? "on" : ""}" data-v="${esc(m)}">${m}</button>`).join("")}</div>
+          <button class="cy-chip v ${cyArr(t.m).includes(m) ? "on" : ""}" data-v="${esc(m)}">${m}</button>`).join("")}</div>
         <input class="cy-sub" id="cyMoodNote" placeholder="In your own words — what did it actually feel like?" value="${esc(t.mn || "")}" />
       </div>
       <div class="cy-row">
@@ -3879,13 +3900,24 @@ function renderCycle() {
     </div>`;
 
   document.querySelectorAll("#cyBleed .cy-chip").forEach(el => {
-    el.onclick = () => { const d = cyToday(); const v = +el.dataset.v; d.b = d.b === v ? undefined : v; save(); renderCycle(); };
+    el.onclick = () => {
+      const d = cyToday(), v = +el.dataset.v;
+      cyToggle(d, "b", v);
+      // "None" is the one pair that can't both be true — it clears a flow, and
+      // picking a flow clears it.
+      const now = cyArr(d.b);
+      if (now.length > 1 && now.includes(0)) {
+        const kept = v === 0 ? [0] : now.filter(x => x !== 0);
+        if (kept.length) d.b = kept; else delete d.b;
+      }
+      save(); renderCycle();
+    };
   });
   document.querySelectorAll("#cyEnergy .cy-e").forEach(el => {
-    el.onclick = () => { const d = cyToday(); const v = +el.dataset.v; d.e = d.e === v ? undefined : v; save(); renderCycle(); };
+    el.onclick = () => { cyToggle(cyToday(), "e", +el.dataset.v); save(); renderCycle(); };
   });
   document.querySelectorAll("#cyMood .cy-chip").forEach(el => {
-    el.onclick = () => { const d = cyToday(); const v = el.dataset.v; d.m = d.m === v ? undefined : v; save(); renderCycle(); };
+    el.onclick = () => { cyToggle(cyToday(), "m", el.dataset.v); save(); renderCycle(); };
   });
   document.querySelectorAll("#cyBody .cy-chip").forEach(el => {
     el.onclick = () => {
@@ -3938,9 +3970,9 @@ function cyStrip() {
     const k = cyKey(d), day = state.cycle.days[k];
     let cls = "cy-dot";
     if (day) {
-      const b = day.b || 0;
+      const b = cyBleedMax(day);
       if (b >= 3) cls += " b3"; else if (b === 2) cls += " b2"; else if (b === 1) cls += " b1";
-      else if (day.b === 0 || day.e || day.m || day.body || day.n || day.mn || day.bn || day.ctx) cls += " logged";
+      else if (cyAnything(day)) cls += " logged";
     }
     if (i === 0) cls += " today";
     if (k === viewing) cls += " viewing";
@@ -3956,8 +3988,10 @@ const CY_HARD_MOODS = ["Flat", "Heavy", "Irritable", "Anxious", "Tender", "Fragi
 function cyReadout() {
   const today = cyKey();
   const days = Object.entries(state.cycle.days).filter(([k]) => k <= today);
-  const hard = days.filter(([, d]) =>
-    (d.m && CY_HARD_MOODS.includes(d.m)) || (d.e && d.e <= 2) || (d.body || []).length >= 3);
+  const hard = days.filter(([, d]) => {
+    const low = cyEnergyLow(d);
+    return cyArr(d.m).some(m => CY_HARD_MOODS.includes(m)) || (low && low <= 2) || (d.body || []).length >= 3;
+  });
   if (hard.length < 4) return "";
   const lifeTags = (d) => (d.ctx || []).filter(c => c !== "Nothing unusual" && c !== "A good day");
   const withLife = hard.filter(([, d]) => lifeTags(d).length);
