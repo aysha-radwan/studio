@@ -458,16 +458,16 @@
     .jr-wrap { max-width: 1460px; display: grid; align-items: start;
                grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); column-gap: 28px; }
     .jr-head, .jr-modes, .jr-scan { grid-column: 1 / -1; }
-    .jr-scan { grid-row: 3; }
+    .jr-scan { grid-row: 4; }          /* below the writing and the gratitude panel */
     /* the writing area fills whatever height the row ends up being, so there is
        never dead space under it when the gratitude panel is the taller of the two */
-    .jr-text, .jr-split  { grid-column: 1; grid-row: 4; align-self: stretch; }
+    .jr-text, .jr-split  { grid-column: 1; grid-row: 3; align-self: stretch; }
     .jr-text             { min-height: 64vh; height: 100%; }
     .jr-split            { align-content: stretch; }
     .jr-split textarea   { min-height: 56vh; height: 100%; }
     /* the panel matches the writing column's height; "in your own words" takes up
        whatever slack is left, so neither column ends in dead space */
-    .jr-grat             { grid-column: 2; grid-row: 4; margin-top: 0; align-self: stretch;
+    .jr-grat             { grid-column: 2; grid-row: 3; margin-top: 0; align-self: stretch;
                            display: flex; flex-direction: column; }
     .jr-grat-free        { display: flex; flex-direction: column; flex: 1 1 auto; }
     .jr-grat-free textarea { flex: 1 1 auto; min-height: 150px; }
@@ -493,7 +493,7 @@
      line and a button until there is actually something to show. */
   .jr-scan {
     background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 15px 18px; margin-bottom: 16px;
+    padding: 15px 18px; margin-top: 22px;
   }
   .jr-scan-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .jr-scan-t { font-family: var(--serif); font-size: 14.5px; font-weight: 600; color: var(--ink); }
@@ -1726,35 +1726,6 @@
 
           <div class="jr-modes" id="jrModes"></div>
 
-          <!-- Some mornings she writes on paper. Photograph the page and it gets typed
-               up here, so handwritten days still reach the Sunday reflection. -->
-          <div class="jr-scan">
-            <div class="jr-scan-top">
-              <div>
-                <div class="jr-scan-t">Wrote it by hand?</div>
-                <div class="jr-scan-s">Photograph the page and it&rsquo;ll be typed up here, exactly as you wrote it.</div>
-              </div>
-              <button class="jr-scan-go" id="jrScanGo" onclick="pickJrScan()">Photograph the page</button>
-            </div>
-            <div class="jr-scan-pages" id="jrScanPages"></div>
-            <div class="jr-scan-note jr-scan-wait" id="jrScanWait" hidden></div>
-            <div class="jr-scan-out" id="jrScanOut" hidden>
-              <div class="jr-scan-label">From the page</div>
-              <textarea id="jrScanText" placeholder="What was on the page will appear here."></textarea>
-              <div class="jr-scan-note">Fix anything it misread &mdash; this is what gets saved.</div>
-            </div>
-            <div class="jr-scan-note jr-scan-err" id="jrScanErr" hidden></div>
-            <div class="jr-scan-key" id="jrScanKey" hidden>
-              <p>Reading your handwriting uses Claude. Paste an Anthropic key once &mdash; it stays in this browser only, like your studio key.</p>
-              <div class="row">
-                <input type="password" id="jrScanKeyIn" placeholder="sk-ant-&hellip;" autocomplete="off" />
-                <button onclick="saveJrScanKey()">Save</button>
-              </div>
-              <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key &rarr;</a>
-              <button class="jr-scan-skip" onclick="skipJrScanKey()">Not now &mdash; take the photo and let my Mac read it</button>
-            </div>
-            <input type="file" id="jrScanFile" accept="image/*" multiple hidden />
-          </div>
 
           <textarea id="jrText" class="jr-text" placeholder="Start anywhere. It's allowed to be ugly."></textarea>
 
@@ -1782,6 +1753,37 @@
               <div class="jr-grat-free-label">In your own words</div>
               <textarea id="jrGratText" placeholder="If one of them wants more than a line, give it more than a line."></textarea>
             </div>
+          </div>
+
+          <!-- Some mornings she writes on paper. Photograph the page and it gets typed
+               up here, so handwritten days still reach the Sunday reflection. -->
+          <div class="jr-scan">
+            <div class="jr-scan-top">
+              <div>
+                <div class="jr-scan-t">Wrote it by hand?</div>
+                <div class="jr-scan-s">Photograph the page and it&rsquo;ll be typed up here, exactly as you wrote it.</div>
+              </div>
+              <button class="jr-scan-go" id="jrScanGo" onclick="pickJrScan()">Photograph the page</button>
+            </div>
+            <div class="jr-scan-pages" id="jrScanPages"></div>
+            <div class="jr-scan-note jr-scan-wait" id="jrScanWait" hidden></div>
+            <div class="jr-scan-out" id="jrScanOut" hidden>
+              <div class="jr-scan-label">From the page</div>
+              <textarea id="jrScanText" placeholder="What was on the page will appear here."></textarea>
+              <div class="jr-scan-note">Fix anything it misread &mdash; this is what gets saved.</div>
+            </div>
+            <div class="jr-scan-note jr-scan-err" id="jrScanErr" hidden></div>
+            <div class="jr-scan-key" id="jrScanKey" hidden>
+              <p>Reading your handwriting uses Claude. Paste your <b>Anthropic</b> key once &mdash; the one that starts <code>sk-ant-</code>, not the GitHub key that unlocks the studio. It stays in this browser only.</p>
+              <div class="jr-scan-note jr-scan-err" id="jrScanKeyErr" hidden></div>
+              <div class="row">
+                <input type="password" id="jrScanKeyIn" placeholder="sk-ant-&hellip;" autocomplete="off" />
+                <button onclick="saveJrScanKey()">Save</button>
+              </div>
+              <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Get a key &rarr;</a>
+              <button class="jr-scan-skip" onclick="skipJrScanKey()">Not now &mdash; take the photo and let my Mac read it</button>
+            </div>
+            <input type="file" id="jrScanFile" accept="image/*" multiple hidden />
           </div>
 
           <div class="jr-foot">
@@ -2649,10 +2651,19 @@ function skipJrScanKey() {
   document.getElementById("jrScanFile").click();
 }
 
+// She now keeps two keys. Pasting the GitHub one here would sail through, 401 on
+// the first page, and read as "your key was rejected" with no clue which key.
 function saveJrScanKey() {
   const inp = document.getElementById("jrScanKeyIn");
+  const err = document.getElementById("jrScanKeyErr");
   const v = inp.value.trim();
-  if (!v) return;
+  const say = (m) => { err.textContent = m; err.hidden = !m; if (m) { inp.focus(); inp.select(); } };
+  if (!v) return say("The box is empty \u2014 paste your Anthropic key first.");
+  if (/^(gh[pousr]_|github_pat_)/.test(v))
+    return say("That\u2019s your GitHub key \u2014 the one that unlocks the studio. This box wants your Anthropic key, which starts with sk-ant-.");
+  if (!/^sk-ant-\S{20,}$/.test(v))
+    return say("An Anthropic key starts with sk-ant- and has no spaces. Copy the whole thing from console.anthropic.com.");
+  say("");
   try { localStorage.setItem(AI_KEY_LS, v); } catch (e) {}
   inp.value = "";
   document.getElementById("jrScanKey").hidden = true;
@@ -2717,7 +2728,14 @@ async function transcribePage(b64jpeg) {
   if (r.status === 400) r = await askClaude(base);
   if (r.status === 401 || r.status === 403) { const e = new Error("key"); e.key = true; throw e; }
   if (r.status === 429) throw new Error("busy");
-  if (!r.ok) throw new Error("read " + r.status);
+  if (!r.ok) {
+    // "couldn't read it" is useless when the real answer is "top up your account"
+    let msg = "";
+    try { const j = await r.json(); msg = (j && j.error && j.error.message) || ""; } catch (x) {}
+    const e = new Error("read " + r.status);
+    e.api = msg;
+    throw e;
+  }
   const j = await r.json();
   if (j.stop_reason === "refusal") throw new Error("refused");
   return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("").trim();
@@ -2776,6 +2794,7 @@ async function readJrPages(files, skipRead) {
     if (unread) scanErr(
       unread.key ? "Your key was rejected, so the page is saved but not read yet — your Mac will type it up. Tap again to paste a new key."
     : unread.message === "busy" ? "Claude is busy right now, so the page is saved but not read yet — your Mac will type it up."
+    : /credit|billing|quota/i.test(unread.api || "") ? "Your Anthropic account is out of credit, so the page is saved but not read here \u2014 your Mac will type it up. Top up at console.anthropic.com/settings/billing."
     : unread.message === "refused" ? "It wouldn't read that one here. The page is saved — your Mac will try, or you can type it yourself."
     : "Couldn't read it here, so the page is saved but not read yet — your Mac will type it up when the laptop is next on."
     );
