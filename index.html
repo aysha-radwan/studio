@@ -1641,10 +1641,10 @@
 
       <!-- ---- THE PLAN VIEW ---- -->
       <section id="view-plan" class="view" hidden>
-        <div class="view-intro">Aug 2026 &rarr; 2028. <b>The caf&eacute;, then the condo</b> &mdash; the plan built from your Entrepreneurship guides. Private to you.</div>
+        <div class="view-intro">11 Sep &rarr; 31 Dec 2026. <b>One story, three surfaces</b> &mdash; Vaelor is the product, @alkoun_ in Arabic is the channel, the AI studio is the engine. Private to you.</div>
         <div class="plan-wrap">
           <div class="plan-bar">
-            <span class="plan-dates">The room &middot; from Sep 2026 &nbsp;|&nbsp; Riyadh &middot; 24 Nov &nbsp;|&nbsp; Register &middot; 2027 &nbsp;|&nbsp; Open &middot; 2028 &nbsp;|&nbsp; Condo &middot; 2029</span>
+            <span class="plan-dates">The gift &middot; 15 Sep &nbsp;|&nbsp; Founding &middot; 1 Nov &nbsp;|&nbsp; Submit &middot; 1 Dec &nbsp;|&nbsp; App Store &middot; 8 Dec &nbsp;|&nbsp; Scale &middot; Jan</span>
             <button onclick="openPlanFull()">Open full page &#8599;</button>
           </div>
           <iframe id="planFrame" title="The Plan"></iframe>
@@ -1654,7 +1654,7 @@
 
       <!-- ---- ENTREPRENEURSHIP VIEW ---- -->
       <section id="view-entre" class="view" hidden>
-        <div class="view-intro">The business side. Research, ventures and the money &mdash; kept separate from the creative work on purpose. In priority order: <b>the AI-UGC business</b> and everything it needs first, then <b>a condo in Riyadh</b>, the call on <b>which one starts first</b>, and <b>a caf&eacute; in Riyadh</b>.</div>
+        <div class="view-intro">The business side. Research, ventures and the money &mdash; kept separate from the creative work on purpose. Until January: <b>Vaelor is the only client</b>. The AI-UGC guides stay as the engine's manual; <b>the caf&eacute;</b>, <b>Electric Beach</b> and <b>the condo</b> are parked, not closed.</div>
         <div class="plan-wrap">
           <div class="ent-docs" id="entDocs"></div>
           <div class="plan-bar">
@@ -2815,7 +2815,7 @@ async function readJrPages(files, skipRead) {
 // ---------- render (The Plan) ----------
 // The plan lives in the PRIVATE data repo, so it's fetched with her key and
 // shown from a blob URL — never a public link. Loaded once per session.
-const PLAN_PATH = "files/plan/The-Plan-2026-2027.html";
+const PLAN_PATH = "files/plan/The-Plan-Sep-Dec-2026.html";
 let planLoaded = false;
 function openPlanFull() { openBlob(CFG.dataRepo, PLAN_PATH); }
 async function renderPlan() {
@@ -2843,12 +2843,12 @@ const ENT_DOCS = [
   { id: "ugc",   n: "2", path: "files/entrepreneurship/AI-UGC-Business-Plan.html",
     title: "The AI-UGC business",
     sub: "Sell creative volume, not videos — the market, the pay, the route, the tested ad framework, Aug→Dec",
-    pill: "Active",
+    pill: "Paused · Jan 2027",
     meta: "3 angles × 5 hooks = 15 variants · never start from a blank page · $1,200 test pack → $2,200/mo" },
   { id: "leads", n: "3", path: "files/entrepreneurship/Finding-Clients.html",
     title: "AI-UGC · Finding clients",
     sub: "Why the marketplaces stopped working, what replaces them, where to look, and the three emails",
-    pill: "Do this next",
+    pill: "Paused · Jan 2027",
     meta: "Agencies over marketplaces · Meta Ad Library, 6+ variants · Gulf brands · smallest possible ask" },
   { id: "licence", n: "4", path: "files/entrepreneurship/Content-Licence-Agreement.html",
     title: "AI-UGC · The licence agreement",
@@ -2858,7 +2858,7 @@ const ENT_DOCS = [
   { id: "ckday", n: "5", path: "files/entrepreneurship/Creator-Kit-Day.html",
     title: "AI-UGC · Creator Kit day",
     sub: "Tomorrow, top to bottom — the shoot spec, the Soul retrain, the sheet, the Kit. Tap to tick off",
-    pill: "Tomorrow",
+    pill: "Done",
     meta: "Back camera · portrait mode off · one Soul, one look, one era · three options then move on" },
   { id: "kit", n: "6", path: "files/entrepreneurship/Creator-Kit.html",
     title: "AI-UGC · The Creator Kit",
@@ -2873,12 +2873,12 @@ const ENT_DOCS = [
   { id: "cafe",  n: "8", path: "files/entrepreneurship/Riyadh-Coffee-Dossier.html",
     title: "A café in Riyadh",
     sub: "Coffee by day, the room the rave crowd doesn't have by night — market, money, licences, the map",
-    pill: "First now",
-    meta: "Trip window 24 Nov – 8 Dec · XP Music Futures + Coffee Expo + Soundstorm 26 · 113 cups/day" },
+    pill: "Parked · 2027",
+    meta: "Parked 11 Sep 2026 · wakes at the January review · 113 cups/day still the number" },
   { id: "eb", n: "9", path: "files/entrepreneurship/Electric-Beach.html",
     title: "Electric Beach",
     sub: "The monthly night on the balcony over the Pacific — the café's R&D lab, at near-zero capital",
-    pill: "Starts now",
+    pill: "Parked · 2027",
     meta: "DJ faces the room, ocean behind him · the sunset is the backdrop · Riyadh has to BUILD that wall" },
   { id: "which", n: "10", path: "files/entrepreneurship/Cafe-or-Condo.html",
     title: "The order, decided",
@@ -2888,7 +2888,7 @@ const ENT_DOCS = [
   { id: "condo", n: "11", path: "files/entrepreneurship/Riyadh-Condo-Dossier.html",
     title: "A condo in Riyadh",
     sub: "Not now, not never — why you don't qualify yet, the two routes back in, and what to stop paying for",
-    pill: "On hold · re-check",
+    pill: "Parked · 2028",
     meta: "The Sakani rule is a CONTINUOUS year, not 375 cumulative days — worth challenging · off-plan is the no-bank route" },
 ];
 let entDoc = "ugc";
@@ -3773,7 +3773,7 @@ const CY_RUNWAY = [
   { ym: "2026-08", m: "Aug", l: "Settling. Hormone clears in a week." },
   { ym: "2026-09", m: "Sep", l: "First real period likely. Heavier." },
   { ym: "2026-10", m: "Oct", l: "A pattern starts to show." },
-  { ym: "2026-11", m: "Nov", l: "Regular, or close. Riyadh trip." },
+  { ym: "2026-11", m: "Nov", l: "Regular, or close. Founding month." },
   { ym: "2026-12", m: "Dec", l: "Your actual baseline." },
 ];
 // What's reasonable to expect, by week since removal. Never a prediction about her.
@@ -4691,12 +4691,13 @@ async function renderOverview(){
 
 // Milestones come straight off The Plan, so the app and the page never disagree.
 const MILESTONES = [
-  { d: "2026-09-20", k: "Sep",      t: "First LA pop-up — the room, tested" },
-  { d: "2026-11-24", k: "24 Nov",   t: "Riyadh — XP, the expo, Soundstorm" },
-  { d: "2027-01-15", k: "Jan 2027", t: "Café go / no-go — site + capex band" },
-  { d: "2027-06-01", k: "mid-2027", t: "CR, licences, the lease" },
-  { d: "2028-03-01", k: "2028",     t: "The café opens" },
-  { d: "2029-06-01", k: "2029",     t: "The condo — eligibility rebuilt" },
+  { d: "2026-09-15", k: "15 Sep",   t: "The gift — خريطة الكون, posted + the page live" },
+  { d: "2026-09-30", k: "30 Sep",   t: "Vaelor scripts locked, EN + AR · coaches cast" },
+  { d: "2026-10-12", k: "12 Oct",   t: "Arabic app + store copy to Jose" },
+  { d: "2026-11-01", k: "1 Nov",    t: "Founding + 30-day trial open · ads live" },
+  { d: "2026-12-01", k: "1 Dec",    t: "Submit to Apple" },
+  { d: "2026-12-08", k: "8 Dec",    t: "Vaelor on the App Store · founding closes" },
+  { d: "2027-01-01", k: "Jan 2027", t: "Scale month — $5k · what wakes from parked" },
 ];
 function daysUntil(iso){
   const t = new Date(iso + "T00:00:00");
@@ -4901,11 +4902,11 @@ function renderMomentum(){
 // your projects further out sized by what's still open, next actions as leaves.
 // The plan's five phases, in order — the branch that runs along the bottom of the map.
 const PHASES = [
-  { k: "Research + the room", t: "Aug–Nov 2026",  s: "2026-08-01", e: "2026-11-23" },
-  { k: "The trip",            t: "24 Nov–8 Dec",  s: "2026-11-24", e: "2026-12-08" },
-  { k: "Register + the site", t: "2027",          s: "2026-12-09", e: "2027-06-30" },
-  { k: "Open the café",       t: "late 27–2028",  s: "2027-07-01", e: "2028-12-31" },
-  { k: "The condo",           t: "2029, café-funded", s: "2029-01-01", e: "2030-12-31" },
+  { k: "Re-enter, in Arabic",   t: "11–30 Sep",     s: "2026-09-11", e: "2026-09-30" },
+  { k: "Build the launch pack", t: "Oct",           s: "2026-10-01", e: "2026-10-31" },
+  { k: "Founding month",        t: "Nov",           s: "2026-11-01", e: "2026-11-30" },
+  { k: "Launch",                t: "Dec · 8 Dec",   s: "2026-12-01", e: "2026-12-31" },
+  { k: "Scale",                 t: "Jan–Feb 2027",  s: "2027-01-01", e: "2027-02-28" },
 ];
 const todayISO = () => { const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
