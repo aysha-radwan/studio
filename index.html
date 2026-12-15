@@ -1522,6 +1522,22 @@
   .issue.magnific.latest .cover { background: linear-gradient(150deg, #CFDAF2, #E9EEF9); }
   .issue .cover .big, .issue.magnific .cover .big { color: var(--ink); }
   .side-brand .mark { filter: none; }
+
+  /* 14 Dec 2026 — archive shelf, earlier list, health note */
+  .arch-shelf { grid-column: 1 / -1; margin-top: 18px; padding-top: 18px; border-top: 1px dashed var(--line); }
+  .arch-toggle { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; letter-spacing: .3px; color: var(--faint); cursor: pointer; }
+  .arch-toggle span { margin-left: 8px; text-decoration: underline; text-underline-offset: 3px; }
+  .arch-note { font-size: 12px; color: var(--faint); margin: 6px 0 14px; }
+  .arch-board { padding: 0 !important; }
+  .card.archived { opacity: .72; filter: saturate(.55); }
+  .card.archived:hover { opacity: 1; filter: none; }
+  .prio-tag.prio-park { background: transparent; border: 1px dashed currentColor; color: var(--faint); }
+  .earlier-toggle { background: none; border: 0; padding: 6px 0 0; font: inherit; font-size: 12px; color: var(--faint); cursor: pointer; display: block; }
+  .earlier-list { margin: 6px 0 4px; }
+  .earlier-item { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--faint); padding: 5px 0; border-top: 1px solid var(--line-soft); }
+  .earlier-item span { flex: 1; line-height: 1.45; }
+  .earlier-item button { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 1px 7px; color: var(--faint); cursor: pointer; font-size: 11px; }
+  .hl-away { font-size: 13px; color: var(--faint); padding: 14px 18px; border: 1px dashed var(--line); border-radius: 12px; margin-bottom: 8px; }
 </style>
 </head>
 <body>
@@ -1541,7 +1557,6 @@
         <button class="nav-item" data-view="journal"><span class="nic">❧</span><span>Journal</span></button>
         <button class="nav-item" data-view="decisions"><span class="nic">◆</span><span>Decisions</span></button>
         <button class="nav-item" data-view="projects"><span class="nic">▦</span><span>Projects</span></button>
-        <button class="nav-item" data-view="company"><span class="nic">▩</span><span>The Playbook</span></button>
         <button class="nav-item" data-view="fuel"><span class="nic">✦</span><span>Creative Fuel</span></button>
         <button class="nav-item" data-view="health"><span class="nic">✚</span><span>Health</span></button>
         <button class="nav-item" data-view="learning"><span class="nic">◫</span><span>Learning</span></button>
@@ -1663,31 +1678,30 @@
 
       <!-- ---- HEALTH VIEW ---- -->
       <section id="view-health" class="view" hidden>
-        <div class="view-intro">Training, movement and recovery &mdash; your rhythm, the current block, this week&rsquo;s three sessions, everything else you moved, and the files you&rsquo;re following.</div>
+        <div class="view-intro">Your body, gently. Rest comes first; movement only when it feels good &mdash; counted, never owed.</div>
         <div class="hl-wrap">
-          <h3 class="hl-h">Your rhythm <span class="hl-sub">coming off Mirena &middot; log the weather, not a verdict &middot; any day, any time</span></h3>
-          <div class="cy-block" id="cyBlock"></div>
-          <h3 class="hl-h">Training <span class="hl-sub">lives in Vaelor now</span></h3>
-          <div id="hlTrain"></div>
-          <h3 class="hl-h">Movement <span class="hl-sub">everything that isn&rsquo;t lifting &mdash; counted, never owed</span></h3>
+          <div id="hlPrivate"></div>
+          <h3 class="hl-h">Movement <span class="hl-sub">gentle &mdash; counted, never owed</span></h3>
           <div id="hlMove"></div>
-          <h3 class="hl-h">The plan</h3>
-          <div class="hl-plans" id="hlPlans"></div>
+          <h3 class="hl-h">Training <span class="hl-sub">lives in Vaelor</span></h3>
+          <div id="hlTrain"></div>
           <h3 class="hl-h">Saved <span class="hl-sub">links, PDFs, anything you&rsquo;re following</span></h3>
           <div class="toolbar" style="padding-left:0;padding-right:0">
             <button class="primary" onclick="addHealthLink()">＋ Add link</button>
             <button onclick="addHealthFile()">↥ Add file</button>
           </div>
           <div id="hlShelf"></div>
+          <h3 class="hl-h">Archive <span class="hl-sub">earlier plans, kept</span></h3>
+          <div class="hl-plans" id="hlPlans"></div>
         </div>
       </section>
 
       <!-- ---- THE PLAN VIEW ---- -->
       <section id="view-plan" class="view" hidden>
-        <div class="view-intro">11 Sep &rarr; 31 Dec 2026. <b>One story, three surfaces</b> &mdash; Vaelor empire is the company, @alkoun_ is you and your community, the Studio makes the work for both. Private to you.</div>
+        <div class="view-intro">From 14 Dec 2026. <b>Vaelor brings in the money. @alkoun_ is what you love.</b> UGC comes back when you feel better. The caf&eacute;, the condo and Electric Beach wait for 2028. Private to you.</div>
         <div class="plan-wrap">
           <div class="plan-bar">
-            <span class="plan-dates">The gift &middot; 15 Sep &nbsp;|&nbsp; Founding &middot; 1 Nov &nbsp;|&nbsp; Submit &middot; 1 Dec &nbsp;|&nbsp; App Store &middot; 8 Dec &nbsp;|&nbsp; Scale &middot; Jan</span>
+            <span class="plan-dates">1 Vaelor &middot; the money &nbsp;|&nbsp; 2 @alkoun_ &middot; what you love &nbsp;|&nbsp; 3 UGC &middot; coming soon &nbsp;|&nbsp; 2028 &middot; the ventures</span>
             <button onclick="openPlanFull()">Open full page &#8599;</button>
           </div>
           <iframe id="planFrame" title="The Plan"></iframe>
@@ -1697,7 +1711,7 @@
 
       <!-- ---- ENTREPRENEURSHIP VIEW ---- -->
       <section id="view-entre" class="view" hidden>
-        <div class="view-intro">The business side. Research, ventures and the money &mdash; kept separate from the creative work on purpose. Until January: <b>Vaelor is the only client</b>. The AI-UGC guides stay as the engine's manual; <b>the caf&eacute;</b>, <b>Electric Beach</b> and <b>the condo</b> are parked, not closed.</div>
+        <div class="view-intro">The business side. <b>Vaelor is the business now.</b> The AI-UGC guides stay as the manual for when UGC comes back; <b>the caf&eacute;</b>, <b>Electric Beach</b> and <b>the condo</b> are archived until 2028, not closed.</div>
         <div class="plan-wrap">
           <div class="ent-docs" id="entDocs"></div>
           <div class="plan-bar">
@@ -2858,7 +2872,7 @@ async function readJrPages(files, skipRead) {
 // ---------- render (The Plan) ----------
 // The plan lives in the PRIVATE data repo, so it's fetched with her key and
 // shown from a blob URL — never a public link. Loaded once per session.
-const PLAN_PATH = "files/plan/The-Plan-Sep-Dec-2026.html";
+const PLAN_PATH = "files/plan/The-Plan-Dec-2026.html";
 let planLoaded = false;
 function openPlanFull() { openBlob(CFG.dataRepo, PLAN_PATH); }
 async function renderPlan() {
@@ -2886,12 +2900,12 @@ const ENT_DOCS = [
   { id: "ugc",   n: "2", path: "files/entrepreneurship/AI-UGC-Business-Plan.html",
     title: "The AI-UGC business",
     sub: "Sell creative volume, not videos — the market, the pay, the route, the tested ad framework, Aug→Dec",
-    pill: "Paused · Jan 2027",
+    pill: "Coming soon",
     meta: "3 angles × 5 hooks = 15 variants · never start from a blank page · $1,200 test pack → $2,200/mo" },
   { id: "leads", n: "3", path: "files/entrepreneurship/Finding-Clients.html",
     title: "AI-UGC · Finding clients",
     sub: "Why the marketplaces stopped working, what replaces them, where to look, and the three emails",
-    pill: "Paused · Jan 2027",
+    pill: "Coming soon",
     meta: "Agencies over marketplaces · Meta Ad Library, 6+ variants · Gulf brands · smallest possible ask" },
   { id: "licence", n: "4", path: "files/entrepreneurship/Content-Licence-Agreement.html",
     title: "AI-UGC · The licence agreement",
@@ -2916,12 +2930,12 @@ const ENT_DOCS = [
   { id: "cafe",  n: "8", path: "files/entrepreneurship/Riyadh-Coffee-Dossier.html",
     title: "A café in Riyadh",
     sub: "Coffee by day, the room the rave crowd doesn't have by night — market, money, licences, the map",
-    pill: "Parked · 2027",
+    pill: "Archived · 2028",
     meta: "Parked 11 Sep 2026 · wakes at the January review · 113 cups/day still the number" },
   { id: "eb", n: "9", path: "files/entrepreneurship/Electric-Beach.html",
     title: "Electric Beach",
     sub: "The monthly night on the balcony over the Pacific — the café's R&D lab, at near-zero capital",
-    pill: "Parked · 2027",
+    pill: "Archived · 2028",
     meta: "DJ faces the room, ocean behind him · the sunset is the backdrop · Riyadh has to BUILD that wall" },
   { id: "which", n: "10", path: "files/entrepreneurship/Cafe-or-Condo.html",
     title: "The order, decided",
@@ -2931,7 +2945,7 @@ const ENT_DOCS = [
   { id: "condo", n: "11", path: "files/entrepreneurship/Riyadh-Condo-Dossier.html",
     title: "A condo in Riyadh",
     sub: "Not now, not never — why you don't qualify yet, the two routes back in, and what to stop paying for",
-    pill: "Parked · 2028",
+    pill: "Archived · 2028",
     meta: "The Sakani rule is a CONTINUOUS year, not 375 cumulative days — worth challenging · off-plan is the no-bank route" },
 ];
 let entDoc = "ugc";
@@ -2986,6 +3000,15 @@ function sortedProjects() {
 function setActiveSeg() {
   document.querySelectorAll('#sortSeg button').forEach(x => x.classList.toggle('active', x.dataset.sort === sortMode));
 }
+// Archived projects (parked to a later year) stay in data.json but live on their own shelf.
+const liveProjects = () => sortedProjects().filter(p => !p.archived);
+const archivedProjects = () => sortedProjects().filter(p => p.archived);
+function archiveProject(id, on) {
+  const p = state.projects.find(x => x.id === id); if (!p) return;
+  if (on) { p.archived = true; p.parkedUntil = p.parkedUntil || prompt('Back in which year?', '2028') || 'Later'; }
+  else { p.archived = false; }
+  save(); render();
+}
 const openCount = (p) => (p.todos||[]).filter(t => !t.done).length;
 const prioLabel = { 1: "Now", 2: "Soon", 3: "Someday" };
 
@@ -2993,11 +3016,11 @@ function render() {
   const board = document.getElementById("board");
   board.innerHTML = "";
   setActiveSeg();
-  const projs = sortedProjects();
+  const projs = liveProjects();
 
   // stats
-  document.getElementById("statProjects").textContent = state.projects.length;
-  document.getElementById("statTodos").textContent = state.projects.reduce((s,p)=>s+openCount(p),0);
+  document.getElementById("statProjects").textContent = liveProjects().length;
+  document.getElementById("statTodos").textContent = liveProjects().reduce((s,p)=>s+openCount(p),0);
   document.getElementById("statDocs").textContent = state.projects.reduce((s,p)=>s+(p.docs||[]).length,0);
   const d = new Date();
   document.getElementById("dateNote").textContent = d.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
@@ -3008,11 +3031,24 @@ function render() {
   }
 
   for (const p of projs) board.appendChild(renderCard(p));
+  const arch = archivedProjects();
+  if (arch.length) {
+    const sh = document.createElement('div');
+    sh.className = 'arch-shelf';
+    sh.innerHTML = `<button class="arch-toggle">Archived · ${arch.map(p => esc(p.name)).join(' · ')} <span>${archOpen ? 'hide' : 'show'}</span></button>
+      <div class="arch-note">Parked, not closed. Everything on them is kept exactly as it was.</div>
+      <div class="board arch-board" ${archOpen ? '' : 'hidden'}></div>`;
+    const ab = sh.querySelector('.arch-board');
+    for (const p of arch) ab.appendChild(renderCard(p));
+    sh.querySelector('.arch-toggle').onclick = () => { archOpen = !archOpen; render(); };
+    board.appendChild(sh);
+  }
 }
+let archOpen = false;
 
 function renderCard(p) {
   const el = document.createElement("div");
-  el.className = "card";
+  el.className = "card" + (p.archived ? " archived" : "");
   el.dataset.id = p.id;
   const all = (p.todos||[]).slice().sort((a,b)=> (a.done?1:0)-(b.done?1:0) || (a.priority||3)-(b.priority||3));
   const todos = all.filter(t => !t.done);
@@ -3037,7 +3073,8 @@ function renderCard(p) {
         ${p.notes ? `<div class="notes">${esc(p.notes)}</div>` : ""}
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px">
-        <span class="prio-tag prio-${p.priority||3}">${prioLabel[p.priority||3]}</span>
+        ${p.archived ? `<span class="prio-tag prio-park">Back in ${esc(p.parkedUntil || "later")}</span>`
+                     : `<span class="prio-tag prio-${p.priority||3}">${prioLabel[p.priority||3]}</span>`}
         ${ringSvg(doneTodos.length, all.length, col, 44)}
       </div>
     </div>
@@ -3045,6 +3082,7 @@ function renderCard(p) {
     <div class="card-section">
       <div class="section-label">To-do <span class="count">${openCount(p)} open</span></div>
       <div class="todos"></div>
+      ${(p.earlier||[]).length ? `<button class="earlier-toggle">↺ ${p.earlier.length} from the earlier list — show</button><div class="earlier-list" hidden></div>` : ""}
       ${doneTodos.length ? `<button class="done-toggle">✓ ${doneTodos.length} done — show</button><div class="done-list" hidden></div>` : ""}
       <div class="add-row">
         <input placeholder="Add a task…" />
@@ -3062,6 +3100,8 @@ function renderCard(p) {
       <button onclick="openEdit('${p.id}')">✎ Edit</button>
       <button onclick="triggerCover('${p.id}')" title="Use one of your own images as this card's cover">▣ Cover</button>
       ${p.cover ? `<button onclick="clearCover('${p.id}')" title="Back to the generated cover">↺</button>` : ""}
+      ${p.archived ? `<button onclick="archiveProject('${p.id}', false)" title="Put it back on the board">↑ Bring back</button>`
+                   : `<button onclick="archiveProject('${p.id}', true)" title="Park it on the archive shelf">⤓ Archive</button>`}
     </div>
   `;
 
@@ -3082,6 +3122,16 @@ function renderCard(p) {
       dList.hidden = !dList.hidden;
       dToggle.textContent = `✓ ${doneTodos.length} done — ${dList.hidden ? "show" : "hide"}`;
     };
+  }
+  const eToggle = el.querySelector(".earlier-toggle");
+  if (eToggle) {
+    const eList = el.querySelector(".earlier-list");
+    eList.innerHTML = p.earlier.map((t, i) => `<div class="earlier-item"><span>${esc(t.text)}</span><button data-i="${i}" title="Back onto the to-do list">↑</button></div>`).join("");
+    eList.querySelectorAll("button").forEach(b => b.onclick = () => {
+      const [t] = p.earlier.splice(+b.dataset.i, 1); (p.todos = p.todos || []).push(t); save(); render();
+    });
+    eToggle.onclick = () => { eList.hidden = !eList.hidden;
+      eToggle.textContent = `↺ ${p.earlier.length} from the earlier list — ${eList.hidden ? "show" : "hide"}`; };
   }
   // a cover image she's uploaded lives in her private repo, so it needs her key
   const coverEl = el.querySelector(".cover[data-cover]");
@@ -3588,7 +3638,8 @@ function renderDocs() {
 
 // ---------- Health view (training block, week log, plans & shelf) ----------
 const HL_PLANS = [
-  { file: "Aysha-Training-Plan-Back-to-Strong.pdf", title: "Back to Strong — the previous block", sub: "Archive · from before Vaelor" },
+  { file: "Aysha-Training-Plan-Back-to-Strong.pdf", title: "Back to Strong — the earlier block", sub: "Archive · set aside, not followed now" },
+  { file: "Coming-Off-Mirena.html", title: "Coming off Mirena — the guide", sub: "Archive · set aside, not followed now" },
 ];
 // Anything that isn't lifting. Counted, never owed.
 const MV_KINDS = [
@@ -3605,7 +3656,11 @@ function hlMonday(d = new Date()) {
 }
 const hlKey = (d) => { const m = hlMonday(d); return m.getFullYear() + "-" + String(m.getMonth() + 1).padStart(2, "0") + "-" + String(m.getDate()).padStart(2, "0"); };
 function renderHealth() {
-  renderCycle();
+  // The private part of this page is served only by the Mac's own Studio server
+  // (localhost) and never touches GitHub. Everywhere else this stays quiet.
+  const pv = document.getElementById("hlPrivate");
+  if (window.renderPrivateHealth) window.renderPrivateHealth(pv);
+  else if (pv) pv.innerHTML = `<div class="hl-away">Part of this page is kept on your Mac only. Open Studio on the Mac to see it.</div>`;
   renderTraining();
   renderMovement();
 
@@ -3677,7 +3732,7 @@ function renderTraining() {
         <a class="vl-go" href="https://train.caminovia.ai" target="_blank" rel="noopener">Open Vaelor ↗</a>
       </div>
       ${t ? `${t.today ? `<div class="vl-today">Today in Vaelor · <b>${esc(t.today)}</b></div>` : ""}
-        ${(t.stats || []).length ? `<div class="vl-stats">${t.stats.map(x => `
+        ${(t.stats || []).filter(x => x && /^(string|number)$/.test(typeof x.v) && String(x.v).length < 24 && !/^[\[{]/.test(String(x.v))).length ? `<div class="vl-stats">${t.stats.filter(x => x && /^(string|number)$/.test(typeof x.v) && String(x.v).length < 24 && !/^[\[{]/.test(String(x.v))).map(x => `
           <div class="vl-stat"><div class="n">${esc(String(x.v))}</div><div class="l">${esc(x.l)}</div></div>`).join("")}</div>` : ""}
         <div class="vl-sync">Synced from your Mac · ${esc(t.syncedLocal || t.synced || "—")}</div>`
       : `<div class="vl-pending">Not connected yet — nothing is being read from Vaelor. The sync runs on your Mac; it starts the moment your login is in the Keychain.</div>`}
@@ -4288,7 +4343,7 @@ document.getElementById("sortSeg").querySelectorAll("button").forEach(b=>{
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
 // deep-linking: /#fuel, /#docs, /#projects
-const VALID_VIEWS = ["overview", "map", "plan", "entre", "journal", "decisions", "projects", "company", "fuel", "health", "learning", "docs"];
+const VALID_VIEWS = ["overview", "map", "plan", "entre", "journal", "decisions", "projects", "fuel", "health", "learning", "docs"];
 function applyHash() {
   const v = (location.hash || "").replace("#", "");
   if (VALID_VIEWS.includes(v) && v !== currentView) switchView(v);
@@ -4680,10 +4735,10 @@ async function renderOverview(){
   liveAgents.forEach(a => { if (!TEAM.find(t => t.name === a.name)) team.push({ name:a.name, role:a.role||"Assistant", glyph:"✦", working:a.status==="working", doing:a.doing||"" }); });
 
   const workingCount = team.filter(t => t.working).length;
-  const openTasks = state.projects.reduce((s,p)=>s+(p.todos||[]).filter(t=>!t.done).length,0);
+  const openTasks = liveProjects().reduce((s,p)=>s+(p.todos||[]).filter(t=>!t.done).length,0);
 
   document.getElementById("mcStats").innerHTML = `
-    <div class="mc-stat"><span class="n peach">${state.projects.length}</span><span class="l">Projects</span></div>
+    <div class="mc-stat"><span class="n peach">${liveProjects().length}</span><span class="l">Projects</span></div>
     <div class="mc-stat"><span class="n">${openTasks}</span><span class="l">Open tasks</span></div>
     <div class="mc-stat"><span class="n ${terminals.length ? "violet" : ""}">${terminals.length}</span><span class="l">Workstations live</span></div>
     ${workingCount ? `<div class="mc-stat"><span class="n violet">${workingCount}</span><span class="l">Team working</span></div>` : ""}`;
@@ -4734,13 +4789,12 @@ async function renderOverview(){
 
 // Milestones come straight off The Plan, so the app and the page never disagree.
 const MILESTONES = [
-  { d: "2026-09-15", k: "15 Sep",   t: "The gift — خريطة الكون, posted + the page live" },
-  { d: "2026-09-30", k: "30 Sep",   t: "Vaelor scripts locked EN + AR · Arabic app copy to Jose" },
-  { d: "2026-11-01", k: "1 Nov",    t: "Founding + 30-day trial open · ads live" },
-  { d: "2026-11-15", k: "15 Nov",   t: "Vaelor Arabic version live" },
-  { d: "2026-12-01", k: "1 Dec",    t: "Submit to Apple" },
-  { d: "2026-12-08", k: "8 Dec",    t: "Vaelor on the App Store · founding closes" },
-  { d: "2027-01-01", k: "Jan 2027", t: "Scale month — $5k · what wakes from parked" },
+  { d: "2026-09-23", k: "23 Sep",   t: "Vaelor live on the App Store" },
+  { d: "2026-12-21", k: "Dec",      t: "Vaelor: beta call out on your socials · a reel + a story" },
+  { d: "2027-01-05", k: "Jan 2027", t: "12 Arabic beta testers in" },
+  { d: "2027-01-31", k: "Jan–Feb",  t: "Their feedback → changes in the Arabic app" },
+  { d: "2027-02-15", k: "Soon",     t: "UGC comes back, when you feel better" },
+  { d: "2028-01-01", k: "2028",     t: "The café · the condo · Electric Beach wake up" },
 ];
 function daysUntil(iso){
   const t = new Date(iso + "T00:00:00");
@@ -4895,7 +4949,7 @@ function renderGlance(){
     return;
   }
   g.innerHTML = "";
-  sortedProjects().forEach(p => {
+  liveProjects().forEach(p => {
     const todos = p.todos || [];
     const done = todos.filter(t => t.done).length;
     const next = todos.find(t => !t.done && (t.priority||3) === 1) || todos.find(t => !t.done);
@@ -4945,11 +4999,11 @@ function renderMomentum(){
 // your projects further out sized by what's still open, next actions as leaves.
 // The plan's five phases, in order — the branch that runs along the bottom of the map.
 const PHASES = [
-  { k: "Re-enter, in Arabic",   t: "11–30 Sep",     s: "2026-09-11", e: "2026-09-30" },
-  { k: "Build the launch pack", t: "Oct",           s: "2026-10-01", e: "2026-10-31" },
-  { k: "Founding month",        t: "Nov",           s: "2026-11-01", e: "2026-11-30" },
-  { k: "Launch",                t: "Dec · 8 Dec",   s: "2026-12-01", e: "2026-12-31" },
-  { k: "Scale",                 t: "Jan–Feb 2027",  s: "2027-01-01", e: "2027-02-28" },
+  { k: "Live",                t: "since 23 Sep",  s: "2026-09-23", e: "2026-12-13" },
+  { k: "Arabic beta",         t: "Dec–Jan",       s: "2026-12-14", e: "2027-01-15" },
+  { k: "Listen + adjust",     t: "Jan–Feb",       s: "2027-01-16", e: "2027-02-28" },
+  { k: "UGC returns",         t: "when you're ready", s: "2027-03-01", e: "2027-12-31" },
+  { k: "The ventures wake",   t: "2028",          s: "2028-01-01", e: "2028-12-31" },
 ];
 const todayISO = () => { const d = new Date();
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
@@ -4960,7 +5014,6 @@ const MAP_PILLARS = [
   { v: "journal",  n: "Journal",          g: "❧" },
   { v: "health",   n: "Health",           g: "✚" },
   { v: "fuel",     n: "Creative Fuel",    g: "✦" },
-  { v: "company",  n: "The Playbook",     g: "▩" },
 ];
 function clip(s, n){ s = String(s); return s.length > n ? s.slice(0, n - 1).trim() + "…" : s; }
 // readable text on top of whatever colour a project happens to be
@@ -4977,7 +5030,7 @@ function renderMap(){
   const W = 1120, H = 860, cx = W/2, cy = 330;
   const PRX = 322, PRY = 196;                 // the projects' orbit
   const LRX = 188, LRY = 108;                 // the rooms' orbit
-  const projects = sortedProjects();
+  const projects = liveProjects();
   const parts = [];
   const nodes = [];   // {go, x, y}
 
