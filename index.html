@@ -2088,6 +2088,7 @@ function save(flash = true) {
   saveTimer = setTimeout(doSave, 300, flash);
 }
 async function doSave(flash) {
+  saveTimer = null;                            // the timer has fired; leaving it set froze live sync for the rest of the session
   if (saving) { saveAgain = true; return; }   // serialize writes
   saving = true;
   try {
